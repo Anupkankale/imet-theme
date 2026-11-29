@@ -2,6 +2,22 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.106 - 2026-11-29
+
+### Removed
+
+- Footer: the "Get tech news" newsletter (heading, line and Contact Form 7 "Newsletter" form) and its styles.
+
+### Changed
+
+- Footer: "Follow Us" (LinkedIn) and "Refer & Earn" move from the about column to where the newsletter was, under the Doctorate (DBA) list (`.imet-footer-connect`). On phones they come after the link groups.
+- Footer: the five offices (Dubai, USA, India, UK, Germany) are one row across the full footer width, under both columns, with the dividing rule above them; tablets keep two per row, phones the boxed list.
+- Footer: "Doctorate Programs by Country" is a dropdown on every screen. It starts closed; from 768px up its heading is an uppercase toggle with a caret that opens a rounded box of six columns, one per country (USA, UK, Canada, UAE, Nigeria, Kenya; three per row on tablets), each a heading over its links, one per line. Each country is now its own group (`.imet-footer-country`) inside `.imet-footer-country-grid`; `footer-accordion.js` no longer keeps this group open.
+
+### Fixed
+
+- Footer on phones: the "|" dividers no longer show after the country links.
+
 ## 1.1.105 - 2026-11-28
 
 ### Added
