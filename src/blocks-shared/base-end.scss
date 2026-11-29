@@ -3,7 +3,6 @@
 /* The end of the shared IMET section styles (handle imet-base, which every block style depends on). base.scss holds
    the start; the always-loaded middle parts and the page-only styles print between the two, in the order the single
    base.scss used to include them (see inc/Modules/Blocks/PageStyles.php). */
-@include meta.load-css('mba-course');
 
 .imet-section .split-head {
 	display: grid;

@@ -289,7 +289,7 @@ export function pauseButton(anchor, onChange, { rows = [anchor] } = {}) {
 }
 
 /**
- * Marquee: the row glides left (right with `reverse`) at `speed` px/s and loops without a jump (the items are repeated once,
+ * Marquee: the row glides left (right with `reverse`) at `speed` px/s and loops without a jump (the items are repeated, as often as the row needs,
  * marked .is-clone and hidden from screen readers and the tab order). It only moves while the row actually
  * overflows (so CSS decides per screen size), is on screen and isn't hovered, focused or touched; swiping still
  * works. A pause button after the row stops it until pressed again. Off for "reduce motion". `alwaysMove` keeps it gliding even when the items exactly fit the row (the copies
@@ -311,19 +311,33 @@ export function marquee(
 	if (reduceMotion() || items.length < 2) {
 		return null;
 	}
-	items.forEach((item) => {
-		const copy = item.cloneNode(true);
-		copy.classList.add('is-clone');
-		copy.setAttribute('aria-hidden', 'true');
-		copy.querySelectorAll('a').forEach((a) =>
-			a.setAttribute('tabindex', '-1')
-		);
-		row.appendChild(copy);
-	});
+	const addCopies = () =>
+		items.forEach((item) => {
+			const copy = item.cloneNode(true);
+			copy.classList.add('is-clone');
+			copy.setAttribute('aria-hidden', 'true');
+			copy.querySelectorAll('a').forEach((a) =>
+				a.setAttribute('tabindex', '-1')
+			);
+			row.appendChild(copy);
+		});
+	addCopies();
 	row.classList.add('is-marquee');
 
 	const firstCopy = row.children[items.length];
 	const loopWidth = () => firstCopy.offsetLeft - items[0].offsetLeft;
+	// The row must be able to scroll one whole loop. With few items (e.g. three programs in a six-card row) one set of
+	// copies only fills the row, so nothing could move: add sets until it can (rechecked as the width changes).
+	const fill = () => {
+		for (
+			let sets = 1;
+			sets < 12 && row.scrollWidth - row.clientWidth < loopWidth();
+			sets++
+		) {
+			addCopies();
+		}
+	};
+	fill();
 	// The original items alone are wider than the row (the copies don't count, or it would always "overflow")
 	const overflows = () => {
 		if (alwaysMove) {
@@ -361,6 +375,7 @@ export function marquee(
 			}
 			return;
 		}
+		fill();
 		const step = (speed * dt) / 1000;
 		if (reverse) {
 			// Right: count down through one loop (the copies sit after the originals, so w..0 looks the same as 0..w).

@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.107 - 2026-11-29
+
+### Fixed
+
+- Program card rows ("Our Master's (MBA) Specializations", "Related Programs", every `imet/specializations` row) now always glide. With few programs (three on the MBA page), one set of copies only filled the row, so it sat still showing each card twice; `marquee()` (`src/blocks-shared/view-helpers.js`) now adds copies until the row can scroll a full loop, and rechecks when the width changes.
+
+### Changed
+
+- MBA course pages (Cybersecurity, Data Analytics, Project Management) look like the DBA course pages: the MBA-only stylesheet `_mba-course.scss` (black eyebrows on Admission and Alumni, larger type, a narrow benefits column, grey accordion toggles, a larger fee banner) is removed. The hero keeps its light background.
+- Patterns "MBA Category Page" and "MBA Course Page" are rebuilt from the live MBA pages: MBA text throughout (they were copies of the DBA patterns, with DBA headings, programs, FAQs and fee), the MBA programs with their MBA links in the program row, the MBA fee banner, and the category page's program row in the default four-card layout like the DBA page (no "six per row").
+
 ## 1.1.106 - 2026-11-29
 
 ### Removed
