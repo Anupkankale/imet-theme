@@ -211,6 +211,48 @@ describe('marquee', () => {
 		});
 	});
 
+	test('asks for no frames while the row is off screen, and starts when it scrolls in', () => {
+		let callback;
+		window.IntersectionObserver = class {
+			constructor(cb) {
+				callback = cb;
+			}
+			observe() {}
+		};
+		build({ alwaysMove: true });
+		callback([{ isIntersecting: false }]);
+		expect(window.requestAnimationFrame).not.toHaveBeenCalled();
+		callback([{ isIntersecting: true }]);
+		expect(window.requestAnimationFrame).toHaveBeenCalledTimes(1);
+	});
+
+	test('reads no layout while gliding', () => {
+		const frames = [];
+		window.requestAnimationFrame = jest.fn((fn) => frames.push(fn));
+		window.IntersectionObserver = class {
+			constructor(cb) {
+				this.cb = cb;
+			}
+			observe() {
+				this.cb([{ isIntersecting: true }]);
+			}
+		};
+		const row = document.querySelector('.row');
+		const items = [...row.querySelectorAll('.item')];
+		Object.defineProperty(items[0], 'offsetLeft', { value: 0 });
+		const reads = jest.fn(() => 100);
+		marquee(row, items, { alwaysMove: true, speed: 100 });
+		Object.defineProperty(row.children[items.length], 'offsetLeft', {
+			get: reads,
+		});
+		frames.pop()(1000); // measures once: the loop was 0 at setup in jsdom
+		const afterFirst = reads.mock.calls.length;
+		frames.pop()(1100);
+		frames.pop()(1200);
+		expect(reads.mock.calls.length).toBe(afterFirst);
+		expect(row.scrollLeft).toBe(20);
+	});
+
 	test('does nothing for reduced motion or a single item', () => {
 		window.matchMedia = jest.fn(() => ({ matches: true }));
 

@@ -80,6 +80,31 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_browser_sync' ] );
 		add_filter( 'render_block', [ $this, 'enqueue_block_specific_assets' ], 10, 2 );
 		add_filter( 'styles_inline_size_limit', [ $this, 'inline_size_limit' ] );
+		add_action( 'wp_enqueue_scripts', [ $this, 'view_scripts_in_footer' ], 100 );
+	}
+
+	/**
+	 * Print the IMET blocks' front-end scripts at the end of the page instead of in the head.
+	 *
+	 * WordPress registers a block's viewScript deferred, in the head. A deferred script doesn't block the first paint,
+	 * but its dependencies keep their own strategy and print in the head before it: the scripts import
+	 * `@wordpress/i18n`, so `wp-i18n` and `wp-hooks` loaded as two render-blocking requests on every page (mobile
+	 * Lighthouse: ~1 s each on the critical path). WordPress never prints a dependency later than the script that needs
+	 * it, so moving the view scripts to the footer moves those two with them. The view scripts were deferred, so they
+	 * still run after the page is parsed, as before.
+	 *
+	 * @since 1.1.112
+	 *
+	 * @action wp_enqueue_scripts
+	 */
+	public function view_scripts_in_footer(): void {
+		$scripts = wp_scripts();
+
+		foreach ( array_keys( $scripts->registered ) as $handle ) {
+			if ( preg_match( '/^imet-.+-view-script(-\d+)?$/', (string) $handle ) ) {
+				$scripts->add_data( $handle, 'group', 1 );
+			}
+		}
 	}
 
 	/**
