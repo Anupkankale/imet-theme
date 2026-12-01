@@ -857,7 +857,7 @@ $footer-icon-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000
 
 	// Doctorate and Master's columns: bulleted, underlined links (design).
 	&-list-dba,
-	&-acc-mba &-list {
+	:where(.imet-footer-acc-mba) &-list {
 		padding-left: var(--wp--preset--spacing--20);
 		list-style: disc;
 
