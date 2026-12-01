@@ -1,7 +1,6 @@
 /* Pages built from blank sections:
    - Alumni Page stories (.al-stories, also the Convocation page): the topic chips show the cards of one topic (a card's
-     al-cat-<topic> class; "#all" shows every card; the Convocation page's "Video by city" menu does the same per city), and a podcast card plays its YouTube video in place once the visitor agrees (videoConsent, shown
-     over the whole card).
+     al-cat-<topic> class; "#all" shows every card; the Convocation page's "Video by city" menu does the same per city), and a podcast card plays its YouTube video in place.
    - Blog Page (.bl-main): the Doctorate / MBA chips show their own panel of articles (.bl-panel-<slug>). Without
      JavaScript every panel shows.
    - Blog article (templates/single.html): the category bar underlines the article's categories (.bp-nav), and the
@@ -13,7 +12,6 @@ import {
 	each,
 	marquee,
 	reduceMotion,
-	videoConsent,
 } from '../../../blocks-shared/view-helpers';
 
 const youtubeId = (url) =>
@@ -115,21 +113,19 @@ each('.imet-section.al-stories', (section) => {
 		thumb.classList.add('is-video');
 		link.addEventListener('click', (e) => {
 			e.preventDefault();
-			videoConsent(thumb.closest('.al-card') || thumb, () => {
-				thumb.querySelector('iframe')?.remove();
-				const frame = document.createElement('iframe');
-				frame.src =
-					'https://www.youtube-nocookie.com/embed/' +
-					id +
-					'?autoplay=1&rel=0';
-				frame.title =
-					link.querySelector('img')?.alt || __('Video', 'imet-theme');
-				frame.allow =
-					'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-				frame.allowFullscreen = true;
-				thumb.classList.add('is-playing');
-				thumb.appendChild(frame);
-			});
+			thumb.querySelector('iframe')?.remove();
+			const frame = document.createElement('iframe');
+			frame.src =
+				'https://www.youtube-nocookie.com/embed/' +
+				id +
+				'?autoplay=1&rel=0';
+			frame.title =
+				link.querySelector('img')?.alt || __('Video', 'imet-theme');
+			frame.allow =
+				'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+			frame.allowFullscreen = true;
+			thumb.classList.add('is-playing');
+			thumb.appendChild(frame);
 		});
 	});
 });
