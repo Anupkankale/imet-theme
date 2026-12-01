@@ -1,8 +1,8 @@
 /* Video gallery: the main player plays its YouTube video in place; a thumbnail plays its video in the main player
    (and is marked active). Videos are Image blocks linked to YouTube; without a YouTube link they act as normal links.
-   Nothing loads from YouTube until the visitor agrees in the consent notice (videoConsent). */
+   Nothing loads from YouTube until the visitor presses play; the video then starts straight away. */
 import { __ } from '@wordpress/i18n';
-import { each, videoConsent } from '../../../blocks-shared/view-helpers';
+import { each } from '../../../blocks-shared/view-helpers';
 
 const youtubeId = (url) =>
 	((url || '').match(
@@ -10,20 +10,16 @@ const youtubeId = (url) =>
 	) || [])[1];
 
 /**
- * Play a video in box once the visitor agrees. The notice covers `noticeOn` (default: box); pass the element around a
- * link, since buttons cannot sit inside one.
- * @param {Element}    box              Element the player iframe goes into.
- * @param {string}     id               YouTube video id.
- * @param {string}     title            Accessible title of the player.
- * @param {Object}     options          Options.
- * @param {Element}    options.noticeOn Element the consent notice covers.
- * @param {() => void} options.onStart  Called when the video starts.
+ * Play a video in box.
+ * @param {Element}    box             Element the player iframe goes into.
+ * @param {string}     id              YouTube video id.
+ * @param {string}     title           Accessible title of the player.
+ * @param {Object}     options         Options.
+ * @param {() => void} options.onStart Called when the video starts.
  */
-function play(box, id, title, { noticeOn = box, onStart } = {}) {
-	videoConsent(noticeOn, () => {
-		load(box, id, title);
-		onStart?.();
-	});
+function play(box, id, title, { onStart } = {}) {
+	load(box, id, title);
+	onStart?.();
 }
 
 function load(box, id, title) {
@@ -106,7 +102,6 @@ each('.wp-block-imet-alumni-video .video-trio .video-tile', (tile) => {
 	link.addEventListener('click', (e) => {
 		e.preventDefault();
 		play(link, id, titleOf(link), {
-			noticeOn: tile,
 			onStart: () => tile.classList.add('is-playing'),
 		});
 	});

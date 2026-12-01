@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.109 - 2026-12-01
+
+### Changed
+
+- Videos play as soon as they are clicked: the YouTube consent notice ("This video is hosted on YouTube…", Play video / Cancel / Remember my choice) is removed from the video gallery ("A Day of Achievement" on Home), the Home video tiles and the Alumni / Convocation podcast cards. Players still load from youtube-nocookie.com, and only after a click.
+
+### Removed
+
+- `videoConsent()` (`src/blocks-shared/view-helpers.js`), its styles `_video-consent.scss` and its tests.
+
 ## 1.1.108 - 2026-12-01
 
 ### Changed
