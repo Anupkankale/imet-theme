@@ -250,18 +250,6 @@ export function marquee(
 
 	const firstCopy = row.children[items.length];
 	const loopWidth = () => firstCopy.offsetLeft - items[0].offsetLeft;
-	// The row must be able to scroll one whole loop. With few items (e.g. three programs in a six-card row) one set of
-	// copies only fills the row, so nothing could move: add sets until it can (rechecked as the width changes).
-	const fill = () => {
-		for (
-			let sets = 1;
-			sets < 12 && row.scrollWidth - row.clientWidth < loopWidth();
-			sets++
-		) {
-			addCopies();
-		}
-	};
-	fill();
 	// The original items alone are wider than the row (the copies don't count, or it would always "overflow")
 	const overflows = () => {
 		if (alwaysMove) {
@@ -273,55 +261,83 @@ export function marquee(
 			row.clientWidth + 2
 		);
 	};
-	// While the originals fit in the row nothing scrolls, so the copies would only show as repeated items: hide them.
-	const syncStatic = () => row.classList.toggle('is-static', !overflows());
-	syncStatic();
+
+	// Layout is read only here: on setup and when the row or an item changes size (an image arriving, a resize), never
+	// in the animation frame. Reading offsetLeft/scrollWidth every frame, right after another row wrote its scrollLeft,
+	// forced a layout per row per frame on pages with many rows (mobile Lighthouse: "Forced reflow", ~1.3 s of layout).
+	let loop = 0;
+	let moves = false;
 	let pos = 0;
 	let last = 0;
 	let paused = false;
 	let stopped = false;
 	let visible = false;
+	let started = false;
+	let frame = 0;
+	const measure = () => {
+		loop = loopWidth();
+		// The row must be able to scroll one whole loop. With few items (e.g. three programs in a six-card row) one set of
+		// copies only fills the row, so nothing could move: add sets until it can.
+		for (
+			let sets = 1;
+			sets < 12 && row.scrollWidth - row.clientWidth < loop;
+			sets++
+		) {
+			addCopies();
+		}
+		moves = overflows();
+		// While the originals fit in the row nothing scrolls, so the copies would only show as repeated items: hide them.
+		row.classList.toggle('is-static', !moves);
+		if (!moves && row.scrollLeft) {
+			row.scrollLeft = pos = 0; // fits again (e.g. after a resize): back to the start
+		}
+	};
+	measure();
+
+	const running = () => started && visible && !paused && !stopped && moves;
 	const tick = (now) => {
-		window.requestAnimationFrame(tick);
-		syncStatic();
+		frame = 0;
+		if (!running()) {
+			last = 0;
+			return; // asleep until kick(): no frames while off screen, paused or static
+		}
+		frame = window.requestAnimationFrame(tick);
 		const dt = last ? Math.min(now - last, 100) : 0;
 		last = now;
-		const w = loopWidth();
-		if (paused || stopped || !visible || w <= 0 || !overflows()) {
-			if (
-				!paused &&
-				!stopped &&
-				w > 0 &&
-				!overflows() &&
-				row.scrollLeft
-			) {
-				row.scrollLeft = pos = 0; // fits again (e.g. after a resize): back to the start
+		if (loop <= 0) {
+			loop = loopWidth(); // not laid out yet (hidden tab, display: none)
+			if (loop <= 0) {
+				return;
 			}
-			return;
 		}
-		fill();
 		const step = (speed * dt) / 1000;
 		if (reverse) {
 			// Right: count down through one loop (the copies sit after the originals, so w..0 looks the same as 0..w).
 			pos -= step;
 			if (pos <= 0) {
-				pos += w;
+				pos += loop;
 			}
 		} else {
 			pos += step;
-			if (pos >= w) {
-				pos -= w;
+			if (pos >= loop) {
+				pos -= loop;
 			}
 		}
 		row.scrollLeft = pos;
+	};
+	const kick = () => {
+		if (!frame && running()) {
+			last = 0;
+			frame = window.requestAnimationFrame(tick);
+		}
 	};
 	const pause = () => {
 		paused = true;
 	};
 	const resume = () => {
-		const w = loopWidth();
-		pos = w > 0 ? row.scrollLeft % w : 0; // continue from where a swipe left it
+		pos = loop > 0 ? row.scrollLeft % loop : 0; // continue from where a swipe left it
 		paused = false;
+		kick();
 	};
 	const setStopped = (stop) => {
 		stopped = stop;
@@ -341,8 +357,24 @@ export function marquee(
 	row.addEventListener('focusout', resume);
 	new window.IntersectionObserver(([e]) => {
 		visible = e.isIntersecting;
-		last = 0;
+		kick();
 	}).observe(row);
-	window.requestAnimationFrame(tick);
+	if (window.ResizeObserver) {
+		const resized = new window.ResizeObserver(() => {
+			measure();
+			kick();
+		});
+		[row, ...items].forEach((el) => resized.observe(el));
+	}
+	// Start gliding once the page has loaded, so the rows don't compete with the first paint and the page's own scripts.
+	const start = () => {
+		started = true;
+		kick();
+	};
+	if (document.readyState === 'complete') {
+		start();
+	} else {
+		window.addEventListener('load', start, { once: true });
+	}
 	return { setStopped };
 }

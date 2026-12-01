@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.112 - 2026-12-01
+
+### Changed
+
+- Mobile page speed: the IMET blocks' front-end scripts (`imet-*-view-script`) print at the end of the page instead of in the head (`Assets::view_scripts_in_footer`). They were already deferred, but every one depends on `wp-i18n` (and so `wp-hooks`), and WordPress printed those two in the head ahead of them as render-blocking requests (mobile Lighthouse: ~1 s each on the critical path). The view scripts still run after the page is parsed, as before.
+- Gliding rows (`marquee()`, `src/blocks-shared/view-helpers.js`): the animation frame no longer reads layout. The loop width, the copies and whether the row overflows are measured on setup and when the row or an item changes size (ResizeObserver), not every frame; reading `offsetLeft`/`scrollWidth` right after another row wrote its `scrollLeft` forced a layout per row per frame (Lighthouse "Forced reflow", ~1.3 s of style and layout on the Home page). A row asks for no frames while it is off screen, paused, stopped or static, and the rows start gliding once the page has loaded instead of during the first paint. What visitors see is unchanged.
+
 ## 1.1.111 - 2026-12-01
 
 ### Fixed

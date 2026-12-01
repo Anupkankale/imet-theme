@@ -278,6 +278,35 @@ class AssetsEnqueueTest extends TestCase {
 	}
 
 	/**
+	 * The IMET block view scripts print in the footer, so their wp-i18n/wp-hooks dependencies leave the head; other
+	 * scripts keep their place.
+	 */
+	public function test_view_scripts_move_to_the_footer(): void {
+		// Like the core packages (wp-hooks, wp-i18n): registered for the footer, but printed in the head when a
+		// head script depends on them.
+		wp_register_script( 'wp-hooks-test', 'https://example.org/hooks.js', [], '1', true );
+		wp_register_script( 'imet-hero-view-script', 'https://example.org/hero.js', [ 'wp-hooks-test' ], '1', [ 'strategy' => 'defer' ] );
+		wp_register_script( 'imet-faq-view-script-2', 'https://example.org/faq.js', [], '1', false );
+		wp_register_script( 'other-view-script', 'https://example.org/other.js', [], '1', false );
+
+		$scripts = wp_scripts();
+		$scripts->all_deps( [ 'imet-hero-view-script' ] );
+		$this->assertSame( 0, $scripts->groups['wp-hooks-test'], 'Before: the dependency is pulled into the head.' );
+
+		$scripts->groups = [];
+		$scripts->to_do  = [];
+		( new Assets() )->view_scripts_in_footer();
+
+		$this->assertSame( 1, $scripts->get_data( 'imet-hero-view-script', 'group' ) );
+		$this->assertSame( 1, $scripts->get_data( 'imet-faq-view-script-2', 'group' ) );
+		$this->assertFalse( $scripts->get_data( 'other-view-script', 'group' ) );
+
+		$scripts->all_deps( [ 'imet-hero-view-script' ] );
+		$this->assertSame( 1, $scripts->groups['imet-hero-view-script'] );
+		$this->assertSame( 1, $scripts->groups['wp-hooks-test'], 'After: the dependency stays in the footer.' );
+	}
+
+	/**
 	 * Without an override the env file is .env.local in the theme root.
 	 */
 	public function test_env_file_defaults_to_theme_env_local(): void {
