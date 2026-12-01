@@ -258,11 +258,14 @@ each('.imet-section .ab-usp-grid', (grid) =>
 	})
 );
 
-/* Testimonials page: the learner cards glide sideways and loop, also when they all fit; hover, focus or touch pauses
-   them. */
-each('.imet-section.tm-page .tm-row', (row) =>
-	marquee(row, [...row.querySelectorAll(':scope > .tm-card')], {
-		speed: 30,
-		alwaysMove: true,
-	})
+/* Testimonials page: each row of learner cards glides sideways and loops, also when its cards all fit; every second
+   row glides the other way. Hover, focus or touch pauses a row. */
+each('.imet-section.tm-page', (section) =>
+	section.querySelectorAll(':scope > .tm-row').forEach((row, index) =>
+		marquee(row, [...row.querySelectorAll(':scope > .tm-card')], {
+			speed: 30,
+			alwaysMove: true,
+			reverse: index % 2 === 1,
+		})
+	)
 );

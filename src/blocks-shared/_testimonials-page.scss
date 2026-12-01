@@ -1,7 +1,7 @@
 /* Testimonials page (pattern imet-theme/testimonials-page). Every rule is scoped to the page's tm-* classes: one
-   lavender-to-cream band with a centred heading (eyebrow, title, lead) and a full-width row of learner cards (photo,
-   name, role, LinkedIn badge, quote) that glides sideways and loops (view.js of imet/section; hover, focus or touch
-   pauses it). Without JavaScript, or for people who ask for less motion, the row scrolls by hand. Tokens only. */
+   lavender-to-cream band with a centred heading (eyebrow, title, lead) and full-width rows of learner cards (photo,
+   name, role, LinkedIn badge, quote) that glide sideways and loop, every second row the other way (view.js of
+   imet/section; hover, focus or touch pauses a row). Without JavaScript, or for people who ask for less motion, the row scrolls by hand. Tokens only. */
 
 .imet-section.tm-page { background: var(--wp--custom--gradient--learners); }
 
@@ -49,6 +49,11 @@ $tm-page: ":is(.wp-block-post-content, .imet-page-content):not(:has(> .imet-sect
 }
 
 .imet-section .tm-row::-webkit-scrollbar { display: none; }
+
+/* A second row sits under the first: the first row's bottom padding (room for the shadow) is the gap. */
+.imet-section .tm-row + .tm-row { margin-top: 0; }
+
+.imet-section .tm-row:has(+ .tm-row) { padding-bottom: var(--wp--preset--spacing--32); }
 
 .imet-section .tm-card {
 	display: flex;
