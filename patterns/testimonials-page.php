@@ -2,7 +2,7 @@
 /**
  * Title: Testimonials Page
  * Slug: imet-theme/testimonials-page
- * Description: Testimonials: a centred heading (eyebrow, title, lead) on a lavender-to-cream band, and a row of learner cards (photo, name, role, LinkedIn link, quote) that glides sideways and loops. Duplicate a card to add a learner.
+ * Description: Testimonials: a centred heading (eyebrow, title, lead) on a lavender-to-cream band, and two rows of learner cards (photo, name, role, LinkedIn link, quote), half the learners in each, gliding in opposite directions and looping. Duplicate a card to add a learner.
  * Categories: imet-pages
  * Keywords: imet, page, testimonials, learners, reviews, linkedin
  * Block Types: core/post-content
@@ -58,9 +58,10 @@ $imet_tm_learners = array(
 <p class="tm-lead"><?php esc_html_e( 'Real journeys from professionals who turned research and mentorship into leadership impact.', 'imet-theme' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
+<?php foreach ( array_chunk( $imet_tm_learners, (int) ceil( count( $imet_tm_learners ) / 2 ) ) as $imet_tm_row ) : ?>
 <!-- wp:group {"className":"tm-row","layout":{"type":"default"}} -->
 <div class="wp-block-group tm-row">
-<?php foreach ( $imet_tm_learners as $imet_tm_learner ) : ?>
+<?php foreach ( $imet_tm_row as $imet_tm_learner ) : ?>
 <!-- wp:group {"className":"tm-card","layout":{"type":"default"}} -->
 <div class="wp-block-group tm-card"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"tm-photo"} -->
 <figure class="wp-block-image size-full tm-photo"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/imet/' . $imet_tm_learner['photo'] ) ); ?>" alt="<?php echo esc_attr( $imet_tm_learner['name'] ); ?>"/></figure>
@@ -86,5 +87,7 @@ $imet_tm_learners = array(
 <!-- /wp:group -->
 <?php endforeach; ?>
 </div>
-<!-- /wp:group --></section>
+<!-- /wp:group -->
+<?php endforeach; ?>
+</section>
 <!-- /wp:imet/section -->

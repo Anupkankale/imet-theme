@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.110 - 2026-12-01
+
+### Changed
+
+- Testimonials page: two gliding rows of learner cards, half the learners in each; the second row glides the other way (`reverse` in `marquee()`, every second `.tm-row` of the section). The second row tucks under the first. Pattern "Testimonials Page" now builds the two rows.
+
 ## 1.1.109 - 2026-12-01
 
 ### Changed
