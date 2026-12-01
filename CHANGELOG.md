@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.108 - 2026-12-01
+
+### Changed
+
+- Footer top row: the page tabs on the left, and on the right a white "Call Us: +971 523085167" card (a `tel:` link) beside Follow Us + LinkedIn, which moved up from under the Doctorate list. Phones keep their layout (Follow Us under the about text, no Call Us card).
+- Footer link columns: Main Menu with Courses by Category under it · Doctorate (DBA) Programs · Master's (MBA) Programs, each as wide as its links; the MBA list is bulleted and underlined like the DBA list. The "Popular" badge on Doctorate (DBA) Programs is removed.
+- Footer Refer & Earn: one strip under the link columns, its text beside the button.
+
 ## 1.1.107 - 2026-11-29
 
 ### Fixed
