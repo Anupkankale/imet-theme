@@ -2,7 +2,7 @@
 /**
  * Title: About Us Page
  * Slug: imet-theme/about-page
- * Description: The About Us page from the design: hero, main USPs, mission and vision, what you gain, partner centres, event gallery, mentors and FAQs.
+ * Description: The About Us page from the design: hero, main USPs, mission and vision, what you gain, office map, event gallery, mentors and FAQs.
  * Categories: imet-pages
  * Keywords: imet, page, about
  * Block Types: core/post-content
@@ -284,27 +284,63 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group -->
 </section>
 <!-- /wp:imet/section -->
-<!-- wp:imet/section {"anchor":"centers","className":"ab-map"} -->
-<section id="centers" class="wp-block-imet-section alignfull imet-section section imet-blank ab-map"><!-- wp:group {"className":"imet-container ab-two","layout":{"type":"default"}} -->
-<div class="wp-block-group imet-container ab-two"><!-- wp:group {"className":"ab-map-text","layout":{"type":"default"}} -->
-<div class="wp-block-group ab-map-text"><!-- wp:group {"className":"sec-head is-left","layout":{"type":"default"}} -->
-<div class="wp-block-group sec-head is-left"><!-- wp:heading {"className":"title left"} -->
-<h2 class="wp-block-heading title left">Study from anywhere</h2>
-<!-- /wp:heading -->
-<!-- wp:paragraph {"className":"sub left"} -->
-<p class="sub left">Learn with IMET Worldwide through our partner centres around the world.</p>
+<!-- wp:imet/offices-map {"align":"full","anchor":"centers"} -->
+<section class="wp-block-imet-offices-map alignfull imet-section section offices-map" id="centers"><!-- wp:group {"className":"imet-container","layout":{"type":"default"}} -->
+<div class="wp-block-group imet-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
+<div class="wp-block-group sec-head"><!-- wp:paragraph {"className":"eyebrow-line"} -->
+<p class="eyebrow-line">Where We Are</p>
 <!-- /wp:paragraph -->
-</div>
+<!-- wp:heading {"className":"title"} -->
+<h2 class="wp-block-heading title">A global presence across 5 countries</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"sub"} -->
+<p class="sub">Choose an office to see where to find us.</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
-</div>
+<!-- wp:group {"className":"om-offices","layout":{"type":"default"}} -->
+<div class="wp-block-group om-offices"><!-- wp:group {"className":"om-office om-ae","layout":{"type":"default"}} -->
+<div class="wp-block-group om-office om-ae"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Dubai</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>7th Floor, Al Fahidi Heights, Al Musallah Tower, Khalid Bin Al Waleed Road, Bur Dubai, Dubai, UAE</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
-<!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"ab-map-img"} -->
-<figure class="wp-block-image size-full ab-map-img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/imet/home-map.webp' ) ); ?>" alt="Map of IMET Worldwide partner centres"/></figure>
-<!-- /wp:image -->
-</div>
+<!-- wp:group {"className":"om-office om-us","layout":{"type":"default"}} -->
+<div class="wp-block-group om-office om-us"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">USA</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>101 Hampshire Drive, Plainsboro Township, New Jersey 08536, United States</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
-</section>
-<!-- /wp:imet/section -->
+<!-- wp:group {"className":"om-office om-in","layout":{"type":"default"}} -->
+<div class="wp-block-group om-office om-in"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">India</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>BSEL Tech Park, Opp. Vashi Station, Opp. Inorbit Mall, Sector 30A, Vashi, Navi Mumbai, Maharashtra 400703, India</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"om-office om-gb","layout":{"type":"default"}} -->
+<div class="wp-block-group om-office om-gb"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">UK</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>60 Tottenham Court Rd, Area 1/1, Fitzrovia, London, W1T 2EW, United Kingdom</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+<!-- wp:group {"className":"om-office om-de","layout":{"type":"default"}} -->
+<div class="wp-block-group om-office om-de"><!-- wp:heading {"level":3} -->
+<h3 class="wp-block-heading">Germany</h3>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Businesscenter Heerdt, Monschauer Str. 12, 40549, Meerbusch, North Rhine-Westphalia, Düsseldorf, Germany</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></section>
+<!-- /wp:imet/offices-map -->
 <!-- wp:imet/section {"className":"ab-gain"} -->
 <section class="wp-block-imet-section alignfull imet-section section imet-blank ab-gain"><!-- wp:group {"className":"imet-container","layout":{"type":"default"}} -->
 <div class="wp-block-group imet-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->

@@ -269,3 +269,75 @@ each('.imet-section.tm-page', (section) =>
 		})
 	)
 );
+
+/* About Us, mentors: hovering or tapping a mentor card shows that mentor in the big photo on the left, with their name
+   and role on its tag, and marks the card. When the mouse leaves the section the lead mentor comes back. */
+each('.imet-section .ab-mentor-wrap', (wrap) => {
+	const lead = wrap.querySelector('.ab-mentor-lead');
+	const photo = lead?.querySelector('img');
+	const tag = lead?.querySelector('.ab-mentor-tag');
+	const cards = [...wrap.querySelectorAll('.ab-mentor')];
+	if (!photo || !tag || !cards.length) {
+		return;
+	}
+	const home = {
+		src: photo.getAttribute('src'),
+		alt: photo.alt,
+		html: tag.innerHTML,
+	};
+	let shown = home;
+	const show = (who, card = null) => {
+		cards.forEach((item) =>
+			item.classList.toggle('is-active', item === card)
+		);
+		if (who === shown) {
+			return;
+		}
+		shown = who;
+		photo.removeAttribute('srcset');
+		photo.removeAttribute('sizes');
+		photo.src = who.src;
+		photo.alt = who.alt;
+		tag.innerHTML = who.html;
+		lead.classList.remove('is-swap');
+		void lead.offsetWidth; // Restarts the fade-in.
+		lead.classList.add('is-swap');
+	};
+	cards.forEach((card) => {
+		const img = card.querySelector('img');
+		const text = card.querySelector('p');
+		if (!img || !text) {
+			return;
+		}
+		const who = {
+			src: img.getAttribute('src'),
+			alt: img.alt || text.querySelector('strong')?.textContent || '',
+			html: text.innerHTML,
+		};
+		card.addEventListener('pointerenter', () => show(who, card));
+	});
+	wrap.addEventListener('pointerleave', (event) => {
+		if (event.pointerType === 'mouse') {
+			show(home);
+		}
+	});
+});
+
+/* About Us, Our Purpose (.ab-mission): the Mission and Vision boxes and the photo collage fade up one after another the
+   first time the section scrolls into view. Without JavaScript, or with reduced motion, they simply show. */
+each('.imet-section.ab-mission', (section) => {
+	if (reduceMotion() || !('IntersectionObserver' in window)) {
+		return;
+	}
+	section.classList.add('is-reveal');
+	const observer = new window.IntersectionObserver(
+		(entries) => {
+			if (entries.some((entry) => entry.isIntersecting)) {
+				section.classList.add('is-in');
+				observer.disconnect();
+			}
+		},
+		{ threshold: 0.2 }
+	);
+	observer.observe(section);
+});

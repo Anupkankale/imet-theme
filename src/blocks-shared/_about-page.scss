@@ -188,6 +188,38 @@ $navy: var(--wp--preset--color--navy);
 
 .imet-section .ab-quote-name { color: inherit; font-size: var(--wp--preset--font-size--caption); line-height: 1.3; }
 
+/* Our Purpose: fade up on first view (view.js adds .is-reveal, then .is-in), and lift or zoom on hover. */
+.imet-section.ab-mission.is-reveal:not(.is-in) :is(.ab-mv, .ab-col-a, .ab-quote, .ab-col-b) { opacity: 0; }
+
+.imet-section.ab-mission.is-in :is(.ab-mv, .ab-col-a, .ab-quote, .ab-col-b) { animation: ab-fade-up 0.7s ease-out var(--ab-delay, 0s) backwards; }
+
+.imet-section.ab-mission .ab-mv + .ab-mv { --ab-delay: 0.15s; }
+
+.imet-section.ab-mission .ab-col-a { --ab-delay: 0.1s; }
+
+.imet-section.ab-mission .ab-quote { --ab-delay: 0.25s; }
+
+.imet-section.ab-mission .ab-col-b { --ab-delay: 0.4s; }
+
+@keyframes ab-fade-up {
+
+	from { opacity: 0; transform: translateY(32px); }
+}
+
+.imet-section.ab-mission :is(.ab-mv, .ab-quote, .ab-col-a, .ab-col-b) { transition: transform 0.35s ease-out, box-shadow 0.35s ease-out; }
+
+.imet-section.ab-mission :is(.ab-col-a, .ab-col-b) { overflow: hidden; border-radius: var(--wp--preset--border-radius--8); }
+
+.imet-section.ab-mission :is(.ab-col-a, .ab-col-b) img { transition: transform 0.5s ease-out; }
+
+.imet-section.ab-mission :is(.ab-mv, .ab-quote, .ab-col-a, .ab-col-b):hover { transform: translateY(-4px); box-shadow: var(--wp--preset--shadow--float); }
+
+.imet-section.ab-mission :is(.ab-col-a, .ab-col-b):hover img { transform: scale(1.06); }
+
+.imet-section.ab-mission .ab-mv h3::after { transition: width 0.35s ease-out; }
+
+.imet-section.ab-mission .ab-mv:hover h3::after { width: 100%; }
+
 /* ---------- What you gain (intro) ---------- */
 .imet-section .ab-dr-card { margin: var(--wp--preset--spacing--24) 0; padding: var(--wp--preset--spacing--24); border-radius: var(--wp--preset--border-radius--12); background: $navy; color: var(--wp--preset--color--white); }
 
@@ -539,19 +571,34 @@ $navy: var(--wp--preset--color--navy);
 
 .imet-section .ab-mentor-lead { position: relative; }
 
-.imet-section .ab-mentor-lead-img { margin: 0; }
+.imet-section .ab-mentor-lead-img { margin: 0; overflow: hidden; border-radius: var(--wp--preset--border-radius--22); transition: box-shadow 0.3s; }
 
-.imet-section .ab-mentor-lead-img img { width: 100%; border-radius: var(--wp--preset--border-radius--22); }
+.imet-section .ab-mentor-lead:hover .ab-mentor-lead-img { box-shadow: var(--wp--preset--shadow--float); }
+
+.imet-section .ab-mentor-lead-img img { width: 100%; aspect-ratio: 400 / 384; object-fit: cover; object-position: center top; border-radius: var(--wp--preset--border-radius--22); transition: transform 0.4s ease-out; }
+
+.imet-section .ab-mentor-lead:hover .ab-mentor-lead-img img { transform: scale(1.05); }
+
+.imet-section .ab-mentor-lead.is-swap :is(.ab-mentor-lead-img img, .ab-mentor-tag) { animation: ab-mentor-in 0.35s ease-out; }
+
+@keyframes ab-mentor-in {
+
+	from { opacity: 0; transform: scale(0.97); }
+}
 
 .imet-section .ab-mentor-tag { position: absolute; left: var(--wp--preset--spacing--16); bottom: calc(-1 * var(--wp--preset--spacing--16)); padding: var(--wp--preset--spacing--6) var(--wp--preset--spacing--8); border-radius: var(--wp--preset--border-radius--4); background: var(--wp--preset--color--gold-soft); color: var(--wp--preset--color--ink); font-size: var(--wp--preset--font-size--caption); line-height: 1.3; }
 
 .imet-section .ab-mentor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--wp--preset--spacing--16); }
 
-.imet-section .ab-mentor { display: flex; align-items: center; gap: var(--wp--preset--spacing--14); overflow: hidden; border-radius: var(--wp--preset--border-radius--12); background: var(--wp--preset--color--card); }
+.imet-section .ab-mentor { display: flex; align-items: center; gap: var(--wp--preset--spacing--14); overflow: hidden; border-radius: var(--wp--preset--border-radius--12); background: var(--wp--preset--color--card); box-shadow: inset 0 0 0 2px transparent; transition: background-color 0.25s, box-shadow 0.25s, transform 0.25s; }
 
-.imet-section .ab-mentor-img { flex: none; margin: 0; }
+.imet-section .ab-mentor.is-active { background: var(--wp--preset--color--gold-soft); box-shadow: inset 0 0 0 2px var(--wp--preset--color--gold), var(--wp--preset--shadow--card); transform: translateY(-2px); }
 
-.imet-section .ab-mentor-img img { width: var(--wp--custom--size--84); height: var(--wp--custom--size--84); object-fit: cover; }
+.imet-section .ab-mentor-img { flex: none; margin: 0; overflow: hidden; }
+
+.imet-section .ab-mentor-img img { width: var(--wp--custom--size--84); height: var(--wp--custom--size--84); object-fit: cover; transition: transform 0.4s ease-out; }
+
+.imet-section .ab-mentor.is-active .ab-mentor-img img { transform: scale(1.1); }
 
 .imet-section .ab-mentor p { color: var(--wp--preset--color--ink); line-height: 1.4; }
 
