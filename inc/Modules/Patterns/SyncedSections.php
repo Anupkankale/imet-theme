@@ -16,7 +16,7 @@ use WP_Block_Patterns_Registry;
  * Class SyncedSections
  *
  * The sections that several pages share (offer banner, client testimonials, the closing call to action, achievements,
- * the career table, and every photo with labels on it) live in WordPress as synced patterns (Patterns > My patterns).
+ * the career table, the offices map, and every photo with labels on it) live in WordPress as synced patterns (Patterns > My patterns).
  * Every page shows the same one, so an edit made on any page, or in the pattern itself, changes all of them. The photo
  * sections ("photo-*") let each page override the photo and the label text (pattern overrides); their layout and
  * design stay shared.
@@ -48,12 +48,12 @@ class SyncedSections implements Registrable {
 
 	/**
 	 * Setup version: 2 files every section under the shared category; 3 adds the photo sections; 4 adds the MBA and DBA
-	 * testimonials and prefixes the testimonials' titles.
+	 * testimonials and prefixes the testimonials' titles; 5 adds the offices map.
 	 *
 	 * @since 1.1.6
 	 * @var string
 	 */
-	public const VERSION = '4';
+	public const VERSION = '5';
 
 	/**
 	 * Pattern category (wp_pattern_category term) the shared sections are filed under in the inserter and Patterns.
@@ -77,7 +77,7 @@ class SyncedSections implements Registrable {
 	 * when that one doesn't exist), `replace` swaps text in that copy, and `was` is an older title that is renamed to
 	 * `title` (a title the team chose is kept).
 	 *
-	 * @since 1.1.5 The photo sections since 1.1.11; the MBA and DBA testimonials since 1.1.20.
+	 * @since 1.1.5 The photo sections since 1.1.11; the MBA and DBA testimonials since 1.1.20; the offices map since 1.1.114.
 	 * @var array<string, array{title: string, pattern: string, copy?: string, replace?: array<string, string>, was?: string}>
 	 */
 	public const SECTIONS = [
@@ -112,7 +112,12 @@ class SyncedSections implements Registrable {
 		'career-table'         => [
 			'title'   => 'Career Table',
 			'pattern' => 'imet-theme/career-table',
-		],		'photo-dba-requirements'        => [
+		],
+		'offices-map'          => [
+			'title'   => 'Offices Map',
+			'pattern' => 'imet-theme/offices-map',
+		],
+		'photo-dba-requirements'        => [
 			'title'   => 'Photo: DBA Eligibility Criteria',
 			'pattern' => 'imet-theme/photo-dba-requirements',
 		],
