@@ -9,6 +9,10 @@ All notable changes to this project are documented in this file. The format is b
 - About Us, mentors (`.ab-mentor-wrap`): hovering or tapping a mentor card shows that mentor in the big photo on the left, with their name and role on its tag, and highlights the card (gold). When the mouse leaves the section the lead mentor comes back. The photo and text are taken from the cards on the page, so editors keep managing the mentors in the editor. The big photo keeps one shape (`object-fit: cover`) so it doesn't jump between portraits. The photos zoom in on hover: the active card's photo, and the big photo (with a soft shadow) when the mouse is over it.
 - About Us, Our Purpose (`.ab-mission`): the Mission and Vision boxes, the two photos and the quote card fade up one after another the first time the section scrolls into view (skipped with reduced motion; without JavaScript they simply show). On hover each one lifts with a soft shadow, the photos zoom in slightly, and the gold line under Our Mission / Our Vision stretches across the box.
 
+### Changed
+
+- About Us pattern: the "Study from anywhere" partner map (`ab-map`, a static map with Canada, Singapore and Australia pins) is replaced by the offices map from the Contact and Home pages (`imet/offices-map`, "A global presence across 5 countries", with the Dubai, USA, India, UK and Germany tabs). It keeps the `#centers` anchor. The live About page (post 329) keeps its saved copy, so it needs the same swap in its content.
+
 ## 1.1.112 - 2026-12-01
 
 ### Changed
