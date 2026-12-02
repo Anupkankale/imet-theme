@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <h3 class="wp-block-heading">Dubai</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>7th Floor, Al Fahidi Heights, Al Musallah Tower, Khalid Bin Al Waleed Road, Bur Dubai, Dubai, UAE</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=7th%20Floor%2C%20Al%20Fahidi%20Heights%2C%20Al%20Musallah%20Tower%2C%20Khalid%20Bin%20Al%20Waleed%20Road%2C%20Bur%20Dubai%2C%20Dubai%2C%20UAE">7th Floor, Al Fahidi Heights, Al Musallah Tower, Khalid Bin Al Waleed Road, Bur Dubai, Dubai, UAE</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"om-office om-us","layout":{"type":"default"}} -->
@@ -42,7 +42,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <h3 class="wp-block-heading">USA</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>101 Hampshire Drive, Plainsboro Township, New Jersey 08536, United States</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=101%20Hampshire%20Drive%2C%20Plainsboro%20Township%2C%20NJ%2008536%2C%20USA">101 Hampshire Drive, Plainsboro Township, New Jersey 08536, United States</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"om-office om-in","layout":{"type":"default"}} -->
@@ -50,7 +50,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <h3 class="wp-block-heading">India</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>BSEL Tech Park, Opp. Vashi Station, Opp. Inorbit Mall, Sector 30A, Vashi, Navi Mumbai, Maharashtra 400703, India</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=BSEL%20Tech%20Park%2C%20Sector%2030A%2C%20Vashi%2C%20Navi%20Mumbai%2C%20Maharashtra%20400703%2C%20India">BSEL Tech Park, Opp. Vashi Station, Opp. Inorbit Mall, Sector 30A, Vashi, Navi Mumbai, Maharashtra 400703, India</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"om-office om-gb","layout":{"type":"default"}} -->
@@ -58,7 +58,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <h3 class="wp-block-heading">UK</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>60 Tottenham Court Rd, Area 1/1, Fitzrovia, London, W1T 2EW, United Kingdom</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=60%20Tottenham%20Court%20Rd%2C%20Fitzrovia%2C%20London%20W1T%202EW%2C%20United%20Kingdom">60 Tottenham Court Rd, Area 1/1, Fitzrovia, London, W1T 2EW, United Kingdom</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"om-office om-de","layout":{"type":"default"}} -->
@@ -66,7 +66,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <h3 class="wp-block-heading">Germany</h3>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
-<p>Businesscenter Heerdt, Monschauer Str. 12, 40549, Meerbusch, North Rhine-Westphalia, Düsseldorf, Germany</p>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Monschauer%20Str.%2012%2C%2040549%20D%C3%BCsseldorf%2C%20Germany">Businesscenter Heerdt, Monschauer Str. 12, 40549, Meerbusch, North Rhine-Westphalia, Düsseldorf, Germany</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></div>

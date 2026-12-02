@@ -1,9 +1,11 @@
 /*
  * IMET Offices Map: turns the editable office list (.om-office.om-<key>: heading = tab name, paragraph = address) into
- * tabs, a world map and an address card. The map (map.svg, made by bin/build-world-map.mjs) loads only when the
+ * tabs, a world map and an address card. When the address is a link (Google Maps), the card's address links there too,
+ * with an "Open in Google Maps" link under it. The map (map.svg, made by bin/build-world-map.mjs) loads only when the
  * section comes near the screen; its pins, arcs and countries carry data-office="<key>" to match the list.
  * Without JavaScript the list itself shows as cards.
  */
+import { __ } from '@wordpress/i18n';
 import { each, reduceMotion } from '../../../blocks-shared/view-helpers';
 
 const CYCLE_MS = 4500;
@@ -20,6 +22,7 @@ function setup(section) {
 					.querySelector('h1, h2, h3, h4, h5, h6')
 					?.textContent.trim() || '',
 			address: el.querySelector('p')?.textContent.trim() || '',
+			href: el.querySelector('p a[href]')?.href || '',
 		}))
 		.filter((o) => o.key && o.name);
 	const list = section.querySelector('.om-offices');
@@ -48,8 +51,10 @@ function setup(section) {
 	card.id = `${id}-panel`;
 	card.setAttribute('role', 'tabpanel');
 	card.innerHTML =
-		'<p class="om-card-kicker"></p><p class="om-card-title"></p>';
-	const [kicker, title] = card.children;
+		'<p class="om-card-kicker"></p><p class="om-card-title"></p><p class="om-card-link"><a target="_blank" rel="noopener"></a></p>';
+	const [kicker, title, more] = card.children;
+	const moreLink = more.firstChild;
+	moreLink.textContent = __('Open in Google Maps', 'imet-theme');
 
 	const buttons = offices.map((o, i) => {
 		const b = document.createElement('button');
@@ -98,7 +103,18 @@ function setup(section) {
 			});
 		}
 		kicker.textContent = `${String(current + 1).padStart(2, '0')} · ${o.name}`;
-		title.textContent = o.address;
+		if (o.href) {
+			const link = document.createElement('a');
+			link.href = o.href;
+			link.target = '_blank';
+			link.rel = 'noopener';
+			link.textContent = o.address;
+			title.replaceChildren(link);
+			moreLink.href = o.href;
+		} else {
+			title.textContent = o.address;
+		}
+		more.hidden = !o.href;
 		stage
 			.querySelectorAll('[data-office]')
 			.forEach((el) =>
@@ -132,6 +148,8 @@ function setup(section) {
 	// Any interaction stops the gentle auto-tour.
 	frame.addEventListener('pointerdown', () => (stopped = true));
 	frame.addEventListener('focusin', () => (stopped = true));
+	// Hovering the card stops it too, so its link doesn't change under the pointer.
+	card.addEventListener('pointerenter', () => (stopped = true));
 
 	async function loadMap() {
 		const url = section.dataset.map;

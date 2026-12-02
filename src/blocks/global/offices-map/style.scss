@@ -184,6 +184,18 @@
 
 .imet-section .om-card-title { color: var(--text-navy); font-family: var(--head); font-size: 1rem; font-weight: 600; line-height: 1.45; }
 
+.imet-section .om-card-title a { color: inherit; text-decoration: none; }
+
+.imet-section .om-card-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.imet-section .om-card-link { margin-top: 8px !important; font-family: var(--ui); font-size: .875rem; font-weight: 600; }
+
+.imet-section .om-card-link a { display: inline-flex; align-items: center; gap: 6px; color: var(--blue); text-decoration: none; }
+
+.imet-section .om-card-link a::after { content: "\2197"; }
+
+.imet-section .om-card-link a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
 @media (prefers-reduced-motion: reduce) {
 
 	.imet-section .om-svg .om-arc.is-active,

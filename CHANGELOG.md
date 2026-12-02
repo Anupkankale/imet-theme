@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.115 - 2026-12-03
+
+### Added
+
+- Offices map: each office's address links to Google Maps. When an address paragraph in the office list is a link, the map's address card shows the address as that link and an "Open in Google Maps" link under it (both open in a new tab); hovering the card stops the auto-tour so the link doesn't change under the pointer. The source pattern `imet-theme/offices-map` links all five addresses; the live "Offices Map" synced pattern got the same links.
+
 ## 1.1.114 - 2026-12-02
 
 ### Changed
