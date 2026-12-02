@@ -52,6 +52,7 @@ class Main {
 		Modules\Blog\SinglePost::class,
 		Modules\Blog\AuthorProfile::class,
 		Modules\Blog\SuccessStories::class,
+		Modules\Admin\PluginNotices::class,
 	];
 
 	/**
