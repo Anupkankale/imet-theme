@@ -2,7 +2,7 @@
 /**
  * Title: Contact Page
  * Slug: imet-theme/contact-page
- * Description: The Contact Us page: the navy-to-gold hero, then a "24×7 Support" header, email and phone cards and the four offices as cards with their flags, beside the sticky Contact Form 7 form ("Contact Us", found by title). On phones the form comes right after the header.
+ * Description: The Contact Us page: the navy-to-gold hero, then a "24×7 Support" header, email and phone cards and the four offices as cards with their flags, beside the sticky Contact Form 7 form ("Contact Us", found by title), then the shared offices map. On phones the form comes right after the header.
  * Categories: imet-pages
  * Keywords: imet, page, contact, offices, form, support
  * Block Types: core/post-content
@@ -108,3 +108,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>
 <!-- /wp:imet/section -->
+
+<?php echo IMET\Theme\Modules\Patterns\SyncedSections::block( 'offices-map' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block comment built from an ID or a fixed slug. ?>

@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.114 - 2026-12-02
+
+### Changed
+
+- The offices map ("A global presence across 5 countries", `imet/offices-map`) is now a shared section: one synced pattern, "Offices Map" (Patterns > My patterns, under "IMET: Shared Sections (reusable)"), that the Home, About Us and Contact pages all show. Editing it on any of those pages, or in Patterns, changes it on all three. The theme creates it once from the hidden source pattern `imet-theme/offices-map` (`SyncedSections`, setup version 5), and the Home, About Us and Contact page patterns place it with `SyncedSections::block( 'offices-map' )`. Its anchor is `#offices` on every page (no links used `#centers`). Existing pages keep their saved copies, so the live pages were switched to the synced pattern separately.
+
 ## 1.1.113 - 2026-12-02
 
 ### Added
