@@ -188,6 +188,38 @@ $navy: var(--wp--preset--color--navy);
 
 .imet-section .ab-quote-name { color: inherit; font-size: var(--wp--preset--font-size--caption); line-height: 1.3; }
 
+/* Our Purpose: fade up on first view (view.js adds .is-reveal, then .is-in), and lift or zoom on hover. */
+.imet-section.ab-mission.is-reveal:not(.is-in) :is(.ab-mv, .ab-col-a, .ab-quote, .ab-col-b) { opacity: 0; }
+
+.imet-section.ab-mission.is-in :is(.ab-mv, .ab-col-a, .ab-quote, .ab-col-b) { animation: ab-fade-up 0.7s ease-out var(--ab-delay, 0s) backwards; }
+
+.imet-section.ab-mission .ab-mv + .ab-mv { --ab-delay: 0.15s; }
+
+.imet-section.ab-mission .ab-col-a { --ab-delay: 0.1s; }
+
+.imet-section.ab-mission .ab-quote { --ab-delay: 0.25s; }
+
+.imet-section.ab-mission .ab-col-b { --ab-delay: 0.4s; }
+
+@keyframes ab-fade-up {
+
+	from { opacity: 0; transform: translateY(32px); }
+}
+
+.imet-section.ab-mission :is(.ab-mv, .ab-quote, .ab-col-a, .ab-col-b) { transition: transform 0.35s ease-out, box-shadow 0.35s ease-out; }
+
+.imet-section.ab-mission :is(.ab-col-a, .ab-col-b) { overflow: hidden; border-radius: var(--wp--preset--border-radius--8); }
+
+.imet-section.ab-mission :is(.ab-col-a, .ab-col-b) img { transition: transform 0.5s ease-out; }
+
+.imet-section.ab-mission :is(.ab-mv, .ab-quote, .ab-col-a, .ab-col-b):hover { transform: translateY(-4px); box-shadow: var(--wp--preset--shadow--float); }
+
+.imet-section.ab-mission :is(.ab-col-a, .ab-col-b):hover img { transform: scale(1.06); }
+
+.imet-section.ab-mission .ab-mv h3::after { transition: width 0.35s ease-out; }
+
+.imet-section.ab-mission .ab-mv:hover h3::after { width: 100%; }
+
 /* ---------- What you gain (intro) ---------- */
 .imet-section .ab-dr-card { margin: var(--wp--preset--spacing--24) 0; padding: var(--wp--preset--spacing--24); border-radius: var(--wp--preset--border-radius--12); background: $navy; color: var(--wp--preset--color--white); }
 

@@ -322,3 +322,22 @@ each('.imet-section .ab-mentor-wrap', (wrap) => {
 		}
 	});
 });
+
+/* About Us, Our Purpose (.ab-mission): the Mission and Vision boxes and the photo collage fade up one after another the
+   first time the section scrolls into view. Without JavaScript, or with reduced motion, they simply show. */
+each('.imet-section.ab-mission', (section) => {
+	if (reduceMotion() || !('IntersectionObserver' in window)) {
+		return;
+	}
+	section.classList.add('is-reveal');
+	const observer = new window.IntersectionObserver(
+		(entries) => {
+			if (entries.some((entry) => entry.isIntersecting)) {
+				section.classList.add('is-in');
+				observer.disconnect();
+			}
+		},
+		{ threshold: 0.2 }
+	);
+	observer.observe(section);
+});
