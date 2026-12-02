@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.113 - 2026-12-02
+
+### Added
+
+- About Us, mentors (`.ab-mentor-wrap`): hovering or tapping a mentor card shows that mentor in the big photo on the left, with their name and role on its tag, and highlights the card (gold). When the mouse leaves the section the lead mentor comes back. The photo and text are taken from the cards on the page, so editors keep managing the mentors in the editor. The big photo keeps one shape (`object-fit: cover`) so it doesn't jump between portraits.
+
 ## 1.1.112 - 2026-12-01
 
 ### Changed
