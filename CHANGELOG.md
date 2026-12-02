@@ -6,7 +6,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Added
 
-- About Us, mentors (`.ab-mentor-wrap`): hovering or tapping a mentor card shows that mentor in the big photo on the left, with their name and role on its tag, and highlights the card (gold). When the mouse leaves the section the lead mentor comes back. The photo and text are taken from the cards on the page, so editors keep managing the mentors in the editor. The big photo keeps one shape (`object-fit: cover`) so it doesn't jump between portraits.
+- About Us, mentors (`.ab-mentor-wrap`): hovering or tapping a mentor card shows that mentor in the big photo on the left, with their name and role on its tag, and highlights the card (gold). When the mouse leaves the section the lead mentor comes back. The photo and text are taken from the cards on the page, so editors keep managing the mentors in the editor. The big photo keeps one shape (`object-fit: cover`) so it doesn't jump between portraits. The photos zoom in on hover: the active card's photo, and the big photo (with a soft shadow) when the mouse is over it.
 
 ## 1.1.112 - 2026-12-01
 

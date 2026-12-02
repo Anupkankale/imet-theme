@@ -539,9 +539,13 @@ $navy: var(--wp--preset--color--navy);
 
 .imet-section .ab-mentor-lead { position: relative; }
 
-.imet-section .ab-mentor-lead-img { margin: 0; }
+.imet-section .ab-mentor-lead-img { margin: 0; overflow: hidden; border-radius: var(--wp--preset--border-radius--22); transition: box-shadow 0.3s; }
 
-.imet-section .ab-mentor-lead-img img { width: 100%; aspect-ratio: 400 / 384; object-fit: cover; object-position: center top; border-radius: var(--wp--preset--border-radius--22); }
+.imet-section .ab-mentor-lead:hover .ab-mentor-lead-img { box-shadow: var(--wp--preset--shadow--float); }
+
+.imet-section .ab-mentor-lead-img img { width: 100%; aspect-ratio: 400 / 384; object-fit: cover; object-position: center top; border-radius: var(--wp--preset--border-radius--22); transition: transform 0.4s ease-out; }
+
+.imet-section .ab-mentor-lead:hover .ab-mentor-lead-img img { transform: scale(1.05); }
 
 .imet-section .ab-mentor-lead.is-swap :is(.ab-mentor-lead-img img, .ab-mentor-tag) { animation: ab-mentor-in 0.35s ease-out; }
 
@@ -558,9 +562,11 @@ $navy: var(--wp--preset--color--navy);
 
 .imet-section .ab-mentor.is-active { background: var(--wp--preset--color--gold-soft); box-shadow: inset 0 0 0 2px var(--wp--preset--color--gold), var(--wp--preset--shadow--card); transform: translateY(-2px); }
 
-.imet-section .ab-mentor-img { flex: none; margin: 0; }
+.imet-section .ab-mentor-img { flex: none; margin: 0; overflow: hidden; }
 
-.imet-section .ab-mentor-img img { width: var(--wp--custom--size--84); height: var(--wp--custom--size--84); object-fit: cover; }
+.imet-section .ab-mentor-img img { width: var(--wp--custom--size--84); height: var(--wp--custom--size--84); object-fit: cover; transition: transform 0.4s ease-out; }
+
+.imet-section .ab-mentor.is-active .ab-mentor-img img { transform: scale(1.1); }
 
 .imet-section .ab-mentor p { color: var(--wp--preset--color--ink); line-height: 1.4; }
 
