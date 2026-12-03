@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.118 - 2026-12-03
+
+### Fixed
+
+- Home, "Why IMET Worldwide?" cards: less space between the text and the photo. The cards no longer have a fixed 426px minimum height: they are all as tall as the tallest card's text and photo, and the text keeps 16px under it instead of 48px, so the gap above the photos is about 40px smaller. The 48px room under the text for the row's pause button stays on phones only, where the button can sit over a card.
+
 ## 1.1.117 - 2026-12-03
 
 ### Changed
