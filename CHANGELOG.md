@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.117 - 2026-12-03
+
+### Changed
+
+- About Us mentors, like the old site's mentor section: the lead mentor is now a featured navy card with the photo on the left and, beside it, the name, role, details and a LinkedIn link. The other mentors are a column of cards on the right; hovering or tapping one makes the featured card show that mentor (photo, name, role, details, LinkedIn), and the mouse leaving the section brings the lead mentor back. The details and the link come from two paragraphs in each mentor card, after the name: `ab-mentor-more` (a quote in italics, then "Experience: … / Current role: … / Expertise: …") and `ab-mentor-in` (a link to the LinkedIn profile); the cards keep them hidden. The links open in a new tab and are labelled "<name> on LinkedIn". The featured card keeps a fixed minimum height and the list stays put, so the card under the pointer doesn't change when the details appear. On phones the featured card sits above the list and comes back into view after a tap.
+
 ## 1.1.116 - 2026-12-03
 
 ### Removed
