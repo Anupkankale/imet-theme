@@ -95,6 +95,7 @@
 
 .imet-section.step-cards.is-style-home .step-grid {
 	display: flex;
+	align-items: flex-start; /* each card as tall as its own text and photo, so the photo sits right under the text */
 	gap: 10px;
 	width: min(1110px, 100% - 40px);
 	overflow-x: auto;
@@ -108,7 +109,6 @@
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
-	min-height: 426px;
 	border: 0;
 	border-radius: 20px;
 	color: #000;
@@ -124,8 +124,15 @@
 
 .imet-section.step-cards.is-style-home .sc-text { padding: 10px 10px 0; }
 
-/* Room under the text for the row's pause button, which can sit over the card's bottom corner on phones (UI review: text overlapping) */
-.imet-section.step-cards.is-style-home:not(.is-cases) .sc-text { padding-bottom: var(--wp--preset--spacing--48); }
+/* The cards are as tall as the tallest one in the row (no fixed minimum), and the text keeps a small gap above the photo.
+   On phones the row's pause button can sit over a card's bottom corner, so there the text keeps room under it
+   (UI review: text overlapping). */
+.imet-section.step-cards.is-style-home:not(.is-cases) .sc-text { padding-bottom: var(--wp--preset--spacing--16); }
+
+@media (max-width: 640px) {
+
+	.imet-section.step-cards.is-style-home:not(.is-cases) .sc-text { padding-bottom: var(--wp--preset--spacing--48); }
+}
 
 .imet-section.step-cards.is-style-home .step-card h3 { position: relative; padding-left: 25px; margin-bottom: 8px; color: #1e242c; font-size: 1rem; line-height: 1.2; }
 
