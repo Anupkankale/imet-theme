@@ -7,7 +7,7 @@
      sidebar's table of contents lists the article's H2 headings, marking the one being read (.bp-main). Without
      JavaScript the table of contents stays hidden.
    Other blank sections have none of these, so nothing runs for them. */
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import {
 	each,
 	marquee,
@@ -271,7 +271,10 @@ each('.imet-section.tm-page', (section) =>
 );
 
 /* About Us, mentors: hovering or tapping a mentor card shows that mentor in the big photo on the left, with their name
-   and role on its tag, and marks the card. When the mouse leaves the section the lead mentor comes back. */
+   and role on its tag, and marks the card. When the mouse leaves the section the lead mentor comes back.
+   A card (and the lead) can also hold more details (paragraph .ab-mentor-more, shown on hover by CSS) and a LinkedIn
+   link (paragraph .ab-mentor-in): the links get a label and open in a new tab, and the big photo carries the LinkedIn
+   link of the mentor it shows. */
 each('.imet-section .ab-mentor-wrap', (wrap) => {
 	const lead = wrap.querySelector('.ab-mentor-lead');
 	const photo = lead?.querySelector('img');
@@ -280,11 +283,70 @@ each('.imet-section .ab-mentor-wrap', (wrap) => {
 	if (!photo || !tag || !cards.length) {
 		return;
 	}
+	const nameOf = (text) =>
+		text?.querySelector('strong')?.textContent.trim() || '';
+	const linkOf = (box, name) => {
+		const link = box.querySelector('.ab-mentor-in a[href]');
+		if (link) {
+			link.target = '_blank';
+			link.rel = 'noopener';
+			link.setAttribute(
+				'aria-label',
+				/* translators: %s: mentor name */
+				sprintf(__('%s on LinkedIn', 'imet-theme'), name)
+			);
+		}
+		return link?.href || '';
+	};
+	const leadName = nameOf(tag);
 	const home = {
 		src: photo.getAttribute('src'),
 		alt: photo.alt,
 		html: tag.innerHTML,
+		name: leadName,
+		more: lead.querySelector('.ab-mentor-more')?.innerHTML || '',
+		href: linkOf(lead, leadName),
 	};
+
+	// The lead's details and LinkedIn link, made when the lead has none, so they can follow the mentor shown.
+	const leadMore =
+		lead.querySelector('.ab-mentor-more') ||
+		lead.appendChild(
+			Object.assign(document.createElement('p'), {
+				className: 'ab-mentor-more',
+			})
+		);
+	let leadIn = lead.querySelector('.ab-mentor-in');
+	if (!leadIn?.querySelector('a')) {
+		leadIn?.remove();
+		leadIn = Object.assign(document.createElement('p'), {
+			className: 'ab-mentor-in',
+		});
+		leadIn.appendChild(
+			Object.assign(document.createElement('a'), {
+				target: '_blank',
+				rel: 'noopener',
+				textContent: 'LinkedIn',
+			})
+		);
+		lead.appendChild(leadIn);
+	}
+	const leadLink = leadIn.querySelector('a');
+	const details = (who) => {
+		leadMore.innerHTML = who.more;
+		leadMore.hidden = !who.more;
+		leadIn.hidden = !who.href;
+		if (who.href) {
+			leadLink.href = who.href;
+			leadLink.setAttribute(
+				'aria-label',
+				/* translators: %s: mentor name */
+				sprintf(__('%s on LinkedIn', 'imet-theme'), who.name)
+			);
+		}
+	};
+	details(home);
+
 	let shown = home;
 	const show = (who, card = null) => {
 		cards.forEach((item) =>
@@ -299,6 +361,7 @@ each('.imet-section .ab-mentor-wrap', (wrap) => {
 		photo.src = who.src;
 		photo.alt = who.alt;
 		tag.innerHTML = who.html;
+		details(who);
 		lead.classList.remove('is-swap');
 		void lead.offsetWidth; // Restarts the fade-in.
 		lead.classList.add('is-swap');
@@ -309,10 +372,14 @@ each('.imet-section .ab-mentor-wrap', (wrap) => {
 		if (!img || !text) {
 			return;
 		}
+		const name = nameOf(text);
 		const who = {
 			src: img.getAttribute('src'),
-			alt: img.alt || text.querySelector('strong')?.textContent || '',
+			alt: img.alt || name,
 			html: text.innerHTML,
+			name,
+			more: card.querySelector('.ab-mentor-more')?.innerHTML || '',
+			href: linkOf(card, name),
 		};
 		card.addEventListener('pointerenter', () => show(who, card));
 	});

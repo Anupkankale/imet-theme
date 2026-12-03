@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.117 - 2026-12-03
+
+### Added
+
+- About Us mentors: a mentor card (and the lead) can hold more details and a LinkedIn link, as two paragraphs after the name: `ab-mentor-more` (for example "Experience: … / Current role: … / Expertise: …") and `ab-mentor-in` (a link to the LinkedIn profile). On hover or keyboard focus the details open as a panel (above the cards of the first row, below the others, so no card is covered) and a LinkedIn icon shows in the card's corner. The big photo carries the LinkedIn link of the mentor it shows. The links open in a new tab and are labelled "<name> on LinkedIn". On phones the details show in the card and the icon is always visible. Mentors without these paragraphs look as before.
+
 ## 1.1.116 - 2026-12-03
 
 ### Removed

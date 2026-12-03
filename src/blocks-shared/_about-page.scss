@@ -590,11 +590,11 @@ $navy: var(--wp--preset--color--navy);
 
 .imet-section .ab-mentor-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--wp--preset--spacing--16); }
 
-.imet-section .ab-mentor { display: flex; align-items: center; gap: var(--wp--preset--spacing--14); overflow: hidden; border-radius: var(--wp--preset--border-radius--12); background: var(--wp--preset--color--card); box-shadow: inset 0 0 0 2px transparent; transition: background-color 0.25s, box-shadow 0.25s, transform 0.25s; }
+.imet-section .ab-mentor { position: relative; display: flex; align-items: center; gap: var(--wp--preset--spacing--14); border-radius: var(--wp--preset--border-radius--12); background: var(--wp--preset--color--card); box-shadow: inset 0 0 0 2px transparent; transition: background-color 0.25s, box-shadow 0.25s, transform 0.25s; }
 
 .imet-section .ab-mentor.is-active { background: var(--wp--preset--color--gold-soft); box-shadow: inset 0 0 0 2px var(--wp--preset--color--gold), var(--wp--preset--shadow--card); transform: translateY(-2px); }
 
-.imet-section .ab-mentor-img { flex: none; margin: 0; overflow: hidden; }
+.imet-section .ab-mentor-img { flex: none; margin: 0; overflow: hidden; border-radius: var(--wp--preset--border-radius--12) 0 0 var(--wp--preset--border-radius--12); }
 
 .imet-section .ab-mentor-img img { width: var(--wp--custom--size--84); height: var(--wp--custom--size--84); object-fit: cover; transition: transform 0.4s ease-out; }
 
@@ -603,6 +603,34 @@ $navy: var(--wp--preset--color--navy);
 .imet-section .ab-mentor p { color: var(--wp--preset--color--ink); line-height: 1.4; }
 
 .imet-section .ab-mentor strong { font-size: var(--wp--preset--font-size--medium); }
+
+/* Mentor details (.ab-mentor-more) and LinkedIn link (.ab-mentor-in), in a card or the lead. The details open as a panel
+   on hover or focus: above the cards of the first row and below the others, so they never cover another card, and
+   under the big photo for the lead. The LinkedIn icon shows in the corner on hover (always on touch screens). */
+.imet-section :is(.ab-mentor, .ab-mentor-lead) .ab-mentor-more { position: absolute; left: 0; right: 0; top: calc(100% + var(--wp--preset--spacing--8)); z-index: 5; padding: var(--wp--preset--spacing--12) var(--wp--preset--spacing--14); border-radius: var(--wp--preset--border-radius--12); background: var(--wp--preset--color--white); box-shadow: var(--wp--preset--shadow--float); color: var(--wp--preset--color--ink); font-size: var(--wp--preset--font-size--caption); line-height: 1.5; text-align: left; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 0.25s, transform 0.25s, visibility 0.25s; pointer-events: none; }
+
+.imet-section .ab-mentor-grid > .ab-mentor:nth-child(-n + 2) .ab-mentor-more { top: auto; bottom: calc(100% + var(--wp--preset--spacing--8)); transform: translateY(6px); }
+
+.imet-section .ab-mentor-lead .ab-mentor-more { top: calc(100% + var(--wp--preset--spacing--30)); min-width: var(--wp--custom--size--214); }
+
+.imet-section :is(.ab-mentor, .ab-mentor-lead) .ab-mentor-more strong { color: var(--wp--preset--color--navy); font-size: inherit; }
+
+.imet-section :is(.ab-mentor, .ab-mentor-lead):is(:hover, :focus-within) .ab-mentor-more:not([hidden]) { opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
+
+.imet-section :is(.ab-mentor, .ab-mentor-lead) .ab-mentor-in { position: absolute; top: var(--wp--preset--spacing--8); right: var(--wp--preset--spacing--8); z-index: 2; margin: 0; line-height: 0; opacity: 0; transition: opacity 0.25s; }
+
+.imet-section .ab-mentor-in a { position: relative; display: block; width: var(--wp--preset--spacing--30); height: var(--wp--preset--spacing--30); overflow: hidden; border-radius: var(--wp--preset--border-radius--8); background: var(--wp--preset--color--linkedin); color: transparent; font-size: 0; transition: transform 0.2s; }
+
+.imet-section .ab-mentor-in a::before { content: ""; position: absolute; inset: 22%; background: var(--wp--preset--color--white); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+.imet-section .ab-mentor-in a:hover { transform: scale(1.08); }
+
+.imet-section :is(.ab-mentor, .ab-mentor-lead):is(:hover, :focus-within) .ab-mentor-in { opacity: 1; }
+
+@media (hover: none) {
+
+	.imet-section :is(.ab-mentor, .ab-mentor-lead) .ab-mentor-in { opacity: 1; }
+}
 
 /* ---------- Tablets and phones ---------- */
 @media (max-width: 1024px) {
@@ -626,6 +654,15 @@ $navy: var(--wp--preset--color--navy);
 @media (max-width: 640px) {
 
 	.imet-section :is(.ab-loc-grid, .ab-mentor-grid) { grid-template-columns: 1fr; }
+
+	.imet-section .ab-mentor { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--wp--preset--spacing--14); }
+
+	.imet-section .ab-mentor-img { grid-row: 1 / span 2; align-self: stretch; }
+
+	.imet-section .ab-mentor > p:not(.ab-mentor-more, .ab-mentor-in) { align-self: end; padding: var(--wp--preset--spacing--12) var(--wp--preset--spacing--40) 0 0; }
+
+	.imet-section .ab-mentor .ab-mentor-more,
+	.imet-section .ab-mentor-grid > .ab-mentor:nth-child(-n + 2) .ab-mentor-more { position: static; grid-column: 2; align-self: start; margin-top: var(--wp--preset--spacing--4); padding: 0 var(--wp--preset--spacing--12) var(--wp--preset--spacing--12) 0; background: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; pointer-events: auto; }
 
 	.imet-section .ab-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
