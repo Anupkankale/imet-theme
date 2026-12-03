@@ -272,9 +272,9 @@ each('.imet-section.tm-page', (section) =>
 
 /* About Us, mentors: hovering or tapping a mentor card shows that mentor in the big photo on the left, with their name
    and role on its tag, and marks the card. When the mouse leaves the section the lead mentor comes back.
-   A card (and the lead) can also hold more details (paragraph .ab-mentor-more, shown on hover by CSS) and a LinkedIn
-   link (paragraph .ab-mentor-in): the links get a label and open in a new tab, and the big photo carries the LinkedIn
-   link of the mentor it shows. */
+   A card (and the lead) can also hold more details (paragraph .ab-mentor-more: a quote, experience, role, expertise)
+   and a LinkedIn link (paragraph .ab-mentor-in). The cards keep them hidden; the featured card shows those of the
+   mentor it shows. The links open in a new tab and are labelled with the mentor's name. */
 each('.imet-section .ab-mentor-wrap', (wrap) => {
 	const lead = wrap.querySelector('.ab-mentor-lead');
 	const photo = lead?.querySelector('img');
@@ -381,7 +381,19 @@ each('.imet-section .ab-mentor-wrap', (wrap) => {
 			more: card.querySelector('.ab-mentor-more')?.innerHTML || '',
 			href: linkOf(card, name),
 		};
-		card.addEventListener('pointerenter', () => show(who, card));
+		card.addEventListener('pointerenter', (event) => {
+			show(who, card);
+			// On a touch screen the featured card sits above the list: bring it back into view.
+			if (
+				event.pointerType !== 'mouse' &&
+				lead.getBoundingClientRect().top < 0
+			) {
+				lead.scrollIntoView({
+					behavior: reduceMotion() ? 'auto' : 'smooth',
+					block: 'start',
+				});
+			}
+		});
 	});
 	wrap.addEventListener('pointerleave', (event) => {
 		if (event.pointerType === 'mouse') {

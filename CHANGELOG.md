@@ -4,9 +4,9 @@ All notable changes to this project are documented in this file. The format is b
 
 ## 1.1.117 - 2026-12-03
 
-### Added
+### Changed
 
-- About Us mentors: a mentor card (and the lead) can hold more details and a LinkedIn link, as two paragraphs after the name: `ab-mentor-more` (for example "Experience: … / Current role: … / Expertise: …") and `ab-mentor-in` (a link to the LinkedIn profile). On hover or keyboard focus the details open as a panel (above the cards of the first row, below the others, so no card is covered) and a LinkedIn icon shows in the card's corner. The big photo carries the LinkedIn link of the mentor it shows. The links open in a new tab and are labelled "<name> on LinkedIn". On phones the details show in the card and the icon is always visible. Mentors without these paragraphs look as before.
+- About Us mentors, like the old site's mentor section: the lead mentor is now a featured navy card with the photo on the left and, beside it, the name, role, details and a LinkedIn link. The other mentors are a column of cards on the right; hovering or tapping one makes the featured card show that mentor (photo, name, role, details, LinkedIn), and the mouse leaving the section brings the lead mentor back. The details and the link come from two paragraphs in each mentor card, after the name: `ab-mentor-more` (a quote in italics, then "Experience: … / Current role: … / Expertise: …") and `ab-mentor-in` (a link to the LinkedIn profile); the cards keep them hidden. The links open in a new tab and are labelled "<name> on LinkedIn". The featured card keeps a fixed minimum height and the list stays put, so the card under the pointer doesn't change when the details appear. On phones the featured card sits above the list and comes back into view after a tap.
 
 ## 1.1.116 - 2026-12-03
 
