@@ -18,7 +18,7 @@
    view.js animates the height (content wrapped in .acc-body); the editor shows the plain markup. */
 .imet-section .join-acc details { border-bottom: 1px solid #e4e4e4; }
 
-.imet-section .join-acc details:last-child { border-bottom: 0; }
+.imet-section .join-acc details:last-of-type { border-bottom: 0; }
 
 .imet-section .join-acc summary {
 	padding: 16px 0;
@@ -205,3 +205,6 @@
 .imet-section .join-chip.is-card { top: 48.8cqi; left: 63.7cqi; width: 32.1cqi; padding: 2.4cqi; background: var(--wp--preset--color--white); color: var(--wp--preset--color--ink); }
 
 .imet-section .join-chip.is-card strong { color: var(--wp--preset--color--green); font-weight: 700; }
+
+/* A Download Brochure button under the accordion (curriculum section; imet-core opens the brochure popup from it) */
+.imet-section .join-acc > .wp-block-buttons { margin-top: var(--wp--preset--spacing--20); }

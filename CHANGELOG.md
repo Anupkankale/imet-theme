@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.119 - 2026-12-06
+
+### Added
+
+- DBA course pages, Curriculum section: a "Download Brochure" button under the terms (pattern `imet-theme/dba-course-page`; the live DBA pages got the same button in their saved content). The button links to the DBA brochure PDF and carries the class `imet-brochure`, so IMET Core opens its brochure popup instead: the visitor gives their name, email and phone and gets the brochure by email (and a download link straight away). Without JavaScript the link opens the PDF. The accordion's last-item rule is now `details:last-of-type`, so the button after the terms doesn't change their borders.
+
 ## 1.1.118 - 2026-12-03
 
 ### Fixed

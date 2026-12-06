@@ -563,7 +563,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 <details class="wp-block-details"><summary><strong>Term 5:</strong> Thesis, publication + viva</summary><!-- wp:paragraph -->
 <p>Thesis writing, journal publication, and the final defense before the review panel.</p>
 <!-- /wp:paragraph --></details>
-<!-- /wp:details --></div>
+<!-- /wp:details -->
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"btn-navy btn-lg btn-icon-download imet-brochure"} -->
+<div class="wp-block-button btn-navy btn-lg btn-icon-download imet-brochure"><a class="wp-block-button__link wp-element-button" href="/wp-content/uploads/2026/11/DBA-Brochure-1.pdf">Download Brochure</a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
 <!-- /wp:group -->
 <!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"join-photo"} -->
 <figure class="wp-block-image size-full join-photo"><img src="<?php echo esc_url( get_theme_file_uri( "assets/images/imet/course-curriculum.webp" ) ); ?>" alt="IMET DBA graduate holding his certificate of achievement"/></figure>
