@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.120 - 2026-12-06
+
+### Added
+
+- An icon on every button. Every Button block, in pages, patterns, the header, the promo bar and the footer, gets an icon after its text, chosen from what the button does when the page is rendered (`Modules\Blocks\ButtonIcons`): a download for a brochure or a PDF, a chat bubble for an advisor or the Contact page, a phone for a tel: link, an envelope for a mailto: link, an arrow out of the box for another site, a gift for Refer & Earn, and an arrow for everything else. The icon is a class on the button (`btn-icon-<name>`, drawn in `src/css/shared/_button-icons.scss` as a mask in the text colour, so it follows each button's colour and hover); a button that already has its own icon class keeps it, and the class `btn-no-icon` turns the icon off. The arrows nudge on hover. Form buttons get an arrow too: the advisor form, the brochure popup (Download Now gets the download icon) and Contact Form 7's Submit. No page content changed.
+
+### Changed
+
+- Promo bar: "Refer Now →" is "Refer Now"; the gift icon replaces the typed arrow.
+
 ## 1.1.119 - 2026-12-06
 
 ### Added
