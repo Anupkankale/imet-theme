@@ -69,7 +69,7 @@ class ButtonIcons implements Registrable {
 		$bookmark = $tags->set_bookmark( 'button' );
 		$href     = '';
 
-		if ( $tags->next_tag( 'a' ) ) {
+		if ( $tags->next_tag( [ 'tag_name' => 'a' ] ) ) {
 			$href = (string) $tags->get_attribute( 'href' );
 		}
 
