@@ -53,6 +53,7 @@ class Main {
 		Modules\Blog\AuthorProfile::class,
 		Modules\Blog\SuccessStories::class,
 		Modules\Admin\PluginNotices::class,
+		Modules\Blocks\ButtonIcons::class,
 	];
 
 	/**
