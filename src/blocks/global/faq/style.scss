@@ -125,7 +125,7 @@
 }
 
 /* ---------- The FAQ card (every FAQ section except the country pages' cards, .is-card) ----------
-   A white card on a light grey band: centred heading, "Other FAQs" links (FaqLinks.php), the questions as rounded
+   On a light grey band: centred heading, "Other FAQs" links (FaqLinks.php), the questions as rounded
    cards with a round chevron (navy once open), the first 7 shown and View More / View Less (view.js). The questions
    and answers are the page's own Details blocks. */
 .imet-section.faq:not(.is-card) {
@@ -140,15 +140,6 @@
 	--faq-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
 	padding: 56px 0;
 	background: var(--faq-bg);
-}
-
-.imet-section.faq:not(.is-card) .imet-container.narrow {
-	box-sizing: border-box;
-	width: min(920px, 100% - 40px);
-	padding: 40px 44px;
-	border-radius: 24px;
-	background: #fff;
-	box-shadow: 0 10px 30px rgb(20 28 63 / 7%);
 }
 
 .imet-section.faq:not(.is-card) .sec-head { text-align: center; }
@@ -280,8 +271,6 @@
 @media (max-width: 640px) {
 
 	.imet-section.faq:not(.is-card) { padding: 32px 0; }
-
-	.imet-section.faq:not(.is-card) .imet-container.narrow { width: calc(100% - 24px); padding: 28px 18px; border-radius: 20px; }
 
 	.imet-section .faq-links-label { justify-content: center; width: 100%; }
 

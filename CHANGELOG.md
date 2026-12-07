@@ -6,7 +6,7 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- FAQ sections redesigned (every IMET FAQ block except the country pages' FAQ cards, `.is-card`): a white rounded card on a light grey band with the heading centred, an "Other FAQs" row of gold pill links under it (About IMET Worldwide, DBA General Q&A, MBA General Q&A, leaving out the page the visitor is on; `Modules\Blocks\FaqLinks`, added at render), the questions as rounded cards 12px apart with a round chevron that turns navy and flips when open (the open card gets a navy border and a shadow), the first 7 questions shown instead of 5, and the button under them a navy pill that toggles View More / View Less (View Less returns to the top of the section). Every page keeps its own questions and answers: no content changed.
+- FAQ sections redesigned (every IMET FAQ block except the country pages' FAQ cards, `.is-card`): a light grey band with the heading centred, an "Other FAQs" row of gold pill links under it (About IMET Worldwide, DBA General Q&A, MBA General Q&A, leaving out the page the visitor is on; `Modules\Blocks\FaqLinks`, added at render), the questions as rounded cards 12px apart with a round chevron that turns navy and flips when open (the open card gets a navy border and a shadow), the first 7 questions shown instead of 5, and the button under them a navy pill that toggles View More / View Less (View Less returns to the top of the section). Every page keeps its own questions and answers: no content changed.
 
 ## 1.1.120 - 2026-12-06
 
