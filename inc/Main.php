@@ -54,6 +54,7 @@ class Main {
 		Modules\Blog\SuccessStories::class,
 		Modules\Admin\PluginNotices::class,
 		Modules\Blocks\ButtonIcons::class,
+		Modules\Blocks\FaqLinks::class,
 	];
 
 	/**
