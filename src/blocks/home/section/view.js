@@ -272,7 +272,8 @@ each('.imet-section.tm-page', (section) =>
 
 /* About Us, mentors: hovering or tapping a mentor card shows that mentor in the big photo on the left, with their name
    and role on its tag, and marks the card. When the mouse leaves the section the lead mentor comes back.
-   A card (and the lead) can also hold more details (paragraph .ab-mentor-more: a quote, experience, role, expertise)
+   A card can hold a one-line profile (paragraph .ab-mentor-sum) that the tag shows in place of its role. A card
+   (and the lead) can also hold more details (paragraph .ab-mentor-more: a quote, experience, role, expertise)
    and a LinkedIn link (paragraph .ab-mentor-in). The cards keep them hidden; the featured card shows those of the
    mentor it shows. The links open in a new tab and are labelled with the mentor's name. */
 each('.imet-section .ab-mentor-wrap', (wrap) => {
@@ -373,10 +374,14 @@ each('.imet-section .ab-mentor-wrap', (wrap) => {
 			return;
 		}
 		const name = nameOf(text);
+		// The tag shows the card's one-line profile (paragraph .ab-mentor-sum) when it has one, else its role.
+		const sum = card.querySelector('.ab-mentor-sum');
 		const who = {
 			src: img.getAttribute('src'),
 			alt: img.alt || name,
-			html: text.innerHTML,
+			html: sum
+				? `${text.querySelector('strong').outerHTML}<br>${sum.innerHTML}`
+				: text.innerHTML,
 			name,
 			more: card.querySelector('.ab-mentor-more')?.innerHTML || '',
 			href: linkOf(card, name),

@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.123 - 2026-12-09
+
+### Changed
+
+- About Us, mentors: the Figma layout. The featured mentor is a photo card with a cream tag (name, rule, one-line profile) and a small LinkedIn mark; the other mentors are a 2 × 2 grid of grey cards with the photo on the left and a gold pin before the role. Hovering a mentor shows their photo, one-line profile and LinkedIn link in the featured card. The longer details stay in the content but are not shown.
+- About Us pattern, mentors: content from the design. Featured mentor is Dr. Suresh A. Shan with his LinkedIn; each card has its own photo, a one-line profile (new paragraph class `ab-mentor-sum`) and a LinkedIn link. Heading and intro follow the live page.
+
 ## 1.1.122 - 2026-12-08
 
 ### Removed

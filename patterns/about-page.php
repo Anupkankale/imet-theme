@@ -463,60 +463,99 @@ if ( ! defined( 'ABSPATH' ) ) {
 <section id="mentors" class="wp-block-imet-section alignfull imet-section section imet-blank ab-mentors"><!-- wp:group {"className":"imet-container","layout":{"type":"default"}} -->
 <div class="wp-block-group imet-container"><!-- wp:group {"className":"sec-head","layout":{"type":"default"}} -->
 <div class="wp-block-group sec-head"><!-- wp:paragraph {"className":"eyebrow-line"} -->
-<p class="eyebrow-line">Mentor</p>
+<p class="eyebrow-line">Doctoral Research Mentors</p>
 <!-- /wp:paragraph -->
 <!-- wp:heading {"className":"title"} -->
-<h2 class="wp-block-heading title">Who We Support</h2>
+<h2 class="wp-block-heading title">Guidance That Advances Research</h2>
 <!-- /wp:heading -->
 <!-- wp:paragraph {"className":"sub"} -->
-<p class="sub">The Doctoral (DBA) program in cybersecurity is designed for experienced professionals who aim to combine leadership, research, and strategic expertise in cybersecurity.</p>
+<p class="sub">Our mentors are experienced professionals &amp; research practitioners guiding doctoral candidates through industry-informed research, scholarly development, and academic collaboration opportunities.</p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"ab-mentor-wrap","layout":{"type":"default"}} -->
 <div class="wp-block-group ab-mentor-wrap"><!-- wp:group {"className":"ab-mentor-lead","layout":{"type":"default"}} -->
 <div class="wp-block-group ab-mentor-lead"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"ab-mentor-lead-img"} -->
-<figure class="wp-block-image size-full ab-mentor-lead-img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/imet/about-mentor-lead.webp' ) ); ?>" alt="Dr. Suresh Shah"/></figure>
+<figure class="wp-block-image size-full ab-mentor-lead-img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/imet/about-mentor-lead.webp' ) ); ?>" alt="Dr. Suresh A. Shan"/></figure>
 <!-- /wp:image -->
 <!-- wp:paragraph {"className":"ab-mentor-tag"} -->
-<p class="ab-mentor-tag"><strong>Dr. Suresh Shah</strong><br>Dean of Mentorship · Dubai</p>
+<p class="ab-mentor-tag"><strong>Dr. Suresh A. Shan</strong><br>30 yrs | CEO | Ex CIO | Board Advisor</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"ab-mentor-more"} -->
+<p class="ab-mentor-more"><em>“Bridging digital transformation and innovation in the BFSI sector.”</em><strong>Experience:</strong> 30+ years<br><strong>Current role:</strong> Founder MD &amp; CEO, BITSS | Former Head – Digital Innovation, Mahindra Finance<br><strong>Expertise:</strong> IT Governance, Cybersecurity, Digital Transformation</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"ab-mentor-in"} -->
+<p class="ab-mentor-in"><a href="https://www.linkedin.com/in/assuresh/" target="_blank" rel="noreferrer noopener">LinkedIn</a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"ab-mentor-grid","layout":{"type":"default"}} -->
 <div class="wp-block-group ab-mentor-grid"><!-- wp:group {"className":"ab-mentor","layout":{"type":"default"}} -->
 <div class="wp-block-group ab-mentor"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"ab-mentor-img"} -->
-<figure class="wp-block-image size-full ab-mentor-img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/imet/about-mentor.webp' ) ); ?>" alt="Dr. Suresh Shah"/></figure>
+<figure class="wp-block-image size-full ab-mentor-img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/imet/about-mentor-ramessh.webp' ) ); ?>" alt="Ramessh R."/></figure>
 <!-- /wp:image -->
 <!-- wp:paragraph -->
-<p><strong>Dr. Suresh Shah</strong><br>Chief Mentor, Dubai</p>
+<p><strong>Ramessh R.</strong><br>C-Level Strategy Advisor</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"ab-mentor-sum"} -->
+<p class="ab-mentor-sum">Global Mentor | Ex CIO | 30+ Years | IIM &amp; Cornell Alumnus</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"ab-mentor-in"} -->
+<p class="ab-mentor-in"><a href="https://www.linkedin.com/in/rrk666/" target="_blank" rel="noreferrer noopener">LinkedIn</a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"ab-mentor","layout":{"type":"default"}} -->
 <div class="wp-block-group ab-mentor"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"ab-mentor-img"} -->
-<figure class="wp-block-image size-full ab-mentor-img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/imet/about-mentor.webp' ) ); ?>" alt="Dr. Suresh Shah"/></figure>
+<figure class="wp-block-image size-full ab-mentor-img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/imet/about-mentor-bechoo.webp' ) ); ?>" alt="Dr. B. Lal"/></figure>
 <!-- /wp:image -->
 <!-- wp:paragraph -->
-<p><strong>Dr. Suresh Shah</strong><br>Chief Mentor, Dubai</p>
+<p><strong>Dr. B. Lal</strong><br>Principal Research Mentor</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"ab-mentor-sum"} -->
+<p class="ab-mentor-sum">D.Sc. &amp; Ph.D. in Computer Science | Purdue Alumnus</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"ab-mentor-more"} -->
+<p class="ab-mentor-more"><em>“Empowering future engineers with advanced knowledge in AI, machine learning, and research excellence.”</em><strong>Experience:</strong> 20+ years<br><strong>Current role:</strong> Associate Professor, Dept. of Computer Science &amp; Engineering<br><strong>Expertise:</strong> Deep Learning, Machine Learning, Programming, Academic Research</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"ab-mentor-in"} -->
+<p class="ab-mentor-in"><a href="https://www.linkedin.com/in/dr-bechoo-lal-722a7614/" target="_blank" rel="noreferrer noopener">LinkedIn</a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"ab-mentor","layout":{"type":"default"}} -->
 <div class="wp-block-group ab-mentor"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"ab-mentor-img"} -->
-<figure class="wp-block-image size-full ab-mentor-img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/imet/about-mentor.webp' ) ); ?>" alt="Dr. Suresh Shah"/></figure>
+<figure class="wp-block-image size-full ab-mentor-img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/imet/about-mentor-mohit.webp' ) ); ?>" alt="Dr. Mohit Gangwar"/></figure>
 <!-- /wp:image -->
 <!-- wp:paragraph -->
-<p><strong>Dr. Suresh Shah</strong><br>Chief Mentor, Dubai</p>
+<p><strong>Dr. Mohit Gangwar</strong><br>Ex Dean &amp; Principal</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"ab-mentor-sum"} -->
+<p class="ab-mentor-sum">22+ Years in Academia | AI Researcher &amp; NAAC/NBA Advisor</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"ab-mentor-more"} -->
+<p class="ab-mentor-more"><em>“Transforming institutions with visionary leadership and deep-tech academic innovation.”</em><strong>Experience:</strong> 22+ years<br><strong>Current role:</strong> Director &amp; Accreditation Consultant | Former Dean, SAGE Group<br><strong>Expertise:</strong> Intelligent Computing, Data Mining, NAAC/NBA/ABET/NIRF Consulting</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"ab-mentor-in"} -->
+<p class="ab-mentor-in"><a href="https://www.linkedin.com/in/prof-dr-mohit-gangwar-7a9914112/" target="_blank" rel="noreferrer noopener">LinkedIn</a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:group {"className":"ab-mentor","layout":{"type":"default"}} -->
 <div class="wp-block-group ab-mentor"><!-- wp:image {"sizeSlug":"full","linkDestination":"none","className":"ab-mentor-img"} -->
-<figure class="wp-block-image size-full ab-mentor-img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/imet/about-mentor.webp' ) ); ?>" alt="Dr. Suresh Shah"/></figure>
+<figure class="wp-block-image size-full ab-mentor-img"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/imet/about-mentor-lead.webp' ) ); ?>" alt="Dr. Suresh A. Shan"/></figure>
 <!-- /wp:image -->
 <!-- wp:paragraph -->
-<p><strong>Dr. Suresh Shah</strong><br>Chief Mentor, Dubai</p>
+<p><strong>Dr. Suresh A. Shan</strong><br>Global CIO | Ph.D. Researcher</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"ab-mentor-sum"} -->
+<p class="ab-mentor-sum">30 yrs | CEO | Ex CIO | Board Advisor</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"ab-mentor-more"} -->
+<p class="ab-mentor-more"><em>“Bridging digital transformation and innovation in the BFSI sector.”</em><strong>Experience:</strong> 30+ years<br><strong>Current role:</strong> Founder MD &amp; CEO, BITSS | Former Head – Digital Innovation, Mahindra Finance<br><strong>Expertise:</strong> IT Governance, Cybersecurity, Digital Transformation</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"ab-mentor-in"} -->
+<p class="ab-mentor-in"><a href="https://www.linkedin.com/in/assuresh/" target="_blank" rel="noreferrer noopener">LinkedIn</a></p>
 <!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
