@@ -497,8 +497,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- wp:paragraph -->
 <p><strong>Ramessh R.</strong><br>C-Level Strategy Advisor</p>
 <!-- /wp:paragraph -->
-<!-- wp:paragraph {"className":"ab-mentor-more"} -->
-<p class="ab-mentor-more"><em>Global Mentor | Ex CIO | 30+ Years | IIM &amp; Cornell Alumnus</em></p>
+<!-- wp:paragraph {"className":"ab-mentor-sum"} -->
+<p class="ab-mentor-sum">Global Mentor | Ex CIO | 30+ Years | IIM &amp; Cornell Alumnus</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"ab-mentor-in"} -->
 <p class="ab-mentor-in"><a href="https://www.linkedin.com/in/rrk666/" target="_blank" rel="noreferrer noopener">LinkedIn</a></p>
@@ -512,8 +512,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- wp:paragraph -->
 <p><strong>Dr. B. Lal</strong><br>Principal Research Mentor</p>
 <!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"ab-mentor-sum"} -->
+<p class="ab-mentor-sum">D.Sc. &amp; Ph.D. in Computer Science | Purdue Alumnus</p>
+<!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"ab-mentor-more"} -->
-<p class="ab-mentor-more"><em>“Empowering future engineers with advanced knowledge in AI, machine learning, and research excellence.”</em><strong>Credentials:</strong> D.Sc. &amp; Ph.D. in Computer Science | Purdue Alumnus<br><strong>Experience:</strong> 20+ years<br><strong>Current role:</strong> Associate Professor, Dept. of Computer Science &amp; Engineering<br><strong>Expertise:</strong> Deep Learning, Machine Learning, Programming, Academic Research</p>
+<p class="ab-mentor-more"><em>“Empowering future engineers with advanced knowledge in AI, machine learning, and research excellence.”</em><strong>Experience:</strong> 20+ years<br><strong>Current role:</strong> Associate Professor, Dept. of Computer Science &amp; Engineering<br><strong>Expertise:</strong> Deep Learning, Machine Learning, Programming, Academic Research</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"ab-mentor-in"} -->
 <p class="ab-mentor-in"><a href="https://www.linkedin.com/in/dr-bechoo-lal-722a7614/" target="_blank" rel="noreferrer noopener">LinkedIn</a></p>
@@ -527,8 +530,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- wp:paragraph -->
 <p><strong>Dr. Mohit Gangwar</strong><br>Ex Dean &amp; Principal</p>
 <!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"ab-mentor-sum"} -->
+<p class="ab-mentor-sum">22+ Years in Academia | AI Researcher &amp; NAAC/NBA Advisor</p>
+<!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"ab-mentor-more"} -->
-<p class="ab-mentor-more"><em>“Transforming institutions with visionary leadership and deep-tech academic innovation.”</em><strong>Profile:</strong> 22+ Years in Academia | AI Researcher &amp; NAAC/NBA Advisor<br><strong>Current role:</strong> Director &amp; Accreditation Consultant | Former Dean, SAGE Group<br><strong>Expertise:</strong> Intelligent Computing, Data Mining, NAAC/NBA/ABET/NIRF Consulting</p>
+<p class="ab-mentor-more"><em>“Transforming institutions with visionary leadership and deep-tech academic innovation.”</em><strong>Experience:</strong> 22+ years<br><strong>Current role:</strong> Director &amp; Accreditation Consultant | Former Dean, SAGE Group<br><strong>Expertise:</strong> Intelligent Computing, Data Mining, NAAC/NBA/ABET/NIRF Consulting</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"ab-mentor-in"} -->
 <p class="ab-mentor-in"><a href="https://www.linkedin.com/in/prof-dr-mohit-gangwar-7a9914112/" target="_blank" rel="noreferrer noopener">LinkedIn</a></p>
@@ -541,6 +547,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 <!-- /wp:image -->
 <!-- wp:paragraph -->
 <p><strong>Dr. Suresh A. Shan</strong><br>Global CIO | Ph.D. Researcher</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"ab-mentor-sum"} -->
+<p class="ab-mentor-sum">30 yrs | CEO | Ex CIO | Board Advisor</p>
 <!-- /wp:paragraph -->
 <!-- wp:paragraph {"className":"ab-mentor-more"} -->
 <p class="ab-mentor-more"><em>“Bridging digital transformation and innovation in the BFSI sector.”</em><strong>Experience:</strong> 30+ years<br><strong>Current role:</strong> Founder MD &amp; CEO, BITSS | Former Head – Digital Innovation, Mahindra Finance<br><strong>Expertise:</strong> IT Governance, Cybersecurity, Digital Transformation</p>

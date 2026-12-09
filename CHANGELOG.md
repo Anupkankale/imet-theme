@@ -6,7 +6,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ### Changed
 
-- About Us pattern, mentors: content from the design. Featured mentor is Dr. Suresh A. Shan (30 yrs | CEO | Ex CIO | Board Advisor) with his details and LinkedIn; Ramessh R., Dr. B. Lal, Dr. Mohit Gangwar and Dr. Suresh A. Shan each have their own photo, details and LinkedIn link. Heading and intro follow the live page.
+- About Us, mentors: the Figma layout. The featured mentor is a photo card with a cream tag (name, rule, one-line profile) and a small LinkedIn mark; the other mentors are a 2 × 2 grid of grey cards with the photo on the left and a gold pin before the role. Hovering a mentor shows their photo, one-line profile and LinkedIn link in the featured card. The longer details stay in the content but are not shown.
+- About Us pattern, mentors: content from the design. Featured mentor is Dr. Suresh A. Shan with his LinkedIn; each card has its own photo, a one-line profile (new paragraph class `ab-mentor-sum`) and a LinkedIn link. Heading and intro follow the live page.
 
 ## 1.1.122 - 2026-12-08
 
