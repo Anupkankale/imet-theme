@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.123 - 2026-12-09
+
+### Changed
+
+- About Us pattern, mentors: content from the design. Featured mentor is Dr. Suresh A. Shan (30 yrs | CEO | Ex CIO | Board Advisor) with his details and LinkedIn; Ramessh R., Dr. B. Lal, Dr. Mohit Gangwar and Dr. Suresh A. Shan each have their own photo, details and LinkedIn link. Heading and intro follow the live page.
+
 ## 1.1.122 - 2026-12-08
 
 ### Removed
