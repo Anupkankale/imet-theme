@@ -1,0 +1,11 @@
+/* stylelint-disable selector-id-pattern, selector-class-pattern -- the ids and classes come from the Zoho SalesIQ script. */
+
+// Zoho SalesIQ chat button (#zsiq_float, with its "Any Questions?" bubble inside it). Its settings put it in the
+// middle of the right edge, over the page content. Pin it to the bottom-right corner instead, mirroring the WhatsApp
+// button (Chaty) in the bottom-left corner. !important: the script sets top and left itself.
+#zsiq_float.zsiq-float {
+	top: auto !important;
+	right: var(--wp--preset--spacing--25) !important;
+	bottom: var(--wp--preset--spacing--25) !important;
+	left: auto !important;
+}

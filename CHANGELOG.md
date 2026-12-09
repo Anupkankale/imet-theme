@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.124 - 2026-12-09
+
+### Fixed
+
+- Zoho SalesIQ chat button: pinned to the bottom-right corner (mirroring the WhatsApp button bottom-left) instead of the middle of the right edge, where it covered page content.
+
 ## 1.1.123 - 2026-12-09
 
 ### Changed
