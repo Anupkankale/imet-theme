@@ -153,6 +153,7 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 		$this->register_script( $this->handle( 'header-scroll' ), 'js/frontend/header-scroll' );
 		$this->register_script( $this->handle( 'gain-orbit' ), 'js/frontend/gain-orbit' );
 		$this->register_script( $this->handle( 'partner-map' ), 'js/frontend/partner-map' );
+		$this->register_script( $this->handle( 'country-code' ), 'js/frontend/country-code' );
 		$this->register_style( $this->handle( 'styles' ), 'css/frontend/styles' );
 
 		if ( $this->is_tailwind_enabled() ) {
@@ -206,6 +207,9 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	 */
 	public function enqueue_assets(): void {
 		wp_enqueue_style( $this->handle( 'styles' ) );
+
+		// Phone country codes (country names in the open list): the forms with a phone field are on every page.
+		wp_enqueue_script( $this->handle( 'country-code' ) );
 
 		if ( $this->is_tailwind_enabled() ) {
 			wp_enqueue_style( $this->handle( 'tailwind' ) );
