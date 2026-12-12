@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.126 - 2026-12-11
+
+### Removed
+
+- Contact page pattern: the shared offices map ("Global Presence") at the bottom. The office cards already carry a map each. The live Contact page had it removed from its content too; Home and About Us keep it.
+
 ## 1.1.125 - 2026-12-09
 
 ### Fixed
