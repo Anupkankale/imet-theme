@@ -7,6 +7,11 @@ All notable changes to this project are documented in this file. The format is b
 ### Added
 
 - Phone country codes on every form (Contact Form 7 and the IMET Core forms, any select with `autocomplete="tel-country-code"`): the open list shows each country by name ("🇨🇦 Canada (+1)"), so codes several countries share (+1, +7, +44…) are told apart, while the closed field shows only the flag and code ("🇨🇦 +1") and keeps its width. New script `js/frontend/country-code`, loaded on every page.
+## 1.1.126 - 2026-12-11
+
+### Removed
+
+- Contact page pattern: the shared offices map ("Global Presence") at the bottom. The office cards already carry a map each. The live Contact page had it removed from its content too; Home and About Us keep it.
 
 ## 1.1.125 - 2026-12-09
 
