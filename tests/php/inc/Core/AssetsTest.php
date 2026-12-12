@@ -119,6 +119,7 @@ class AssetsTest extends TestCase {
 		$this->write_build_asset( 'js/frontend/header-scroll.js' );
 		$this->write_build_asset( 'js/frontend/gain-orbit.js' );
 		$this->write_build_asset( 'js/frontend/partner-map.js' );
+		$this->write_build_asset( 'js/frontend/country-code.js' );
 		$this->write_build_asset( 'css/frontend/core-navigation.css' );
 		$this->write_build_asset( 'css/frontend/styles.css' );
 		$this->write_build_asset( 'css/frontend/tailwind.css' );
@@ -130,6 +131,7 @@ class AssetsTest extends TestCase {
 		$this->assertTrue( wp_script_is( 'imet-header-scroll', 'registered' ) );
 		$this->assertTrue( wp_script_is( 'imet-gain-orbit', 'registered' ) );
 		$this->assertTrue( wp_script_is( 'imet-partner-map', 'registered' ) );
+		$this->assertTrue( wp_script_is( 'imet-country-code', 'registered' ) );
 		$this->assertTrue( wp_style_is( 'imet-styles', 'registered' ) );
 	}
 

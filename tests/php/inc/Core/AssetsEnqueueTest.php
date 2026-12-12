@@ -192,6 +192,7 @@ class AssetsEnqueueTest extends TestCase {
 
 		$assets->enqueue_assets();
 		$this->assertTrue( wp_style_is( 'imet-styles', 'enqueued' ) );
+		$this->assertTrue( wp_script_is( 'imet-country-code', 'enqueued' ), 'the phone fields are in popups on every page' );
 		$this->assertFalse( wp_style_is( 'imet-tailwind', 'registered' ) );
 
 		add_filter( 'imet_tailwind_enabled', '__return_true' );
@@ -328,7 +329,7 @@ class AssetsEnqueueTest extends TestCase {
 	 * @return Assets Assets with its handles registered.
 	 */
 	private function registered_assets(): Assets {
-		foreach ( [ 'js/frontend/core-navigation.js', 'js/frontend/footer-accordion.js', 'js/frontend/header-scroll.js', 'js/frontend/gain-orbit.js', 'js/frontend/partner-map.js', 'css/frontend/core-navigation.css', 'css/frontend/styles.css', 'css/frontend/tailwind.css' ] as $relative ) {
+		foreach ( [ 'js/frontend/core-navigation.js', 'js/frontend/footer-accordion.js', 'js/frontend/header-scroll.js', 'js/frontend/gain-orbit.js', 'js/frontend/partner-map.js', 'js/frontend/country-code.js', 'css/frontend/core-navigation.css', 'css/frontend/styles.css', 'css/frontend/tailwind.css' ] as $relative ) {
 			$file = untrailingslashit( IMET_PATH ) . '/assets/build/' . $relative;
 
 			if ( ! file_exists( $file ) ) {

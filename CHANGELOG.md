@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.127 - 2026-12-12
+
+### Added
+
+- Phone country codes on every form (Contact Form 7 and the IMET Core forms, any select with `autocomplete="tel-country-code"`): the open list shows each country by name ("🇨🇦 Canada (+1)"), so codes several countries share (+1, +7, +44…) are told apart, while the closed field shows only the flag and code ("🇨🇦 +1") and keeps its width. New script `js/frontend/country-code`, loaded on every page.
 ## 1.1.126 - 2026-12-11
 
 ### Removed
